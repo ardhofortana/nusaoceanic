@@ -57,10 +57,20 @@ Until an endpoint is set, submitting shows "This form is not connected yet. Plea
 
 The site is hosted on the owner's cPanel account (LiteSpeed). `public/.htaccess` ships with the build and handles clean URLs (`/privacy`), `www` to apex, the 404 page, caching and basic security headers.
 
-1. **SSL first.** cPanel > Security > SSL/TLS Status > Run AutoSSL (or Let's Encrypt SSL). The domain's DNS must point to the hosting server.
-2. `npm run build`, then zip the **contents** of `dist/` (including the hidden `.htaccess` files).
-3. cPanel > File Manager > `public_html` > Settings > tick "Show Hidden Files". Upload the zip into `public_html`, right-click > Extract, then delete the zip.
-4. cPanel > Domains > turn on **Force HTTPS Redirect** for `nusaoceanic.com` once the certificate is valid. (HTTPS is not forced in `.htaccess`, so visitors are never sent to a certificate warning.)
+### How a change goes live
+
+1. Commit the change, then run `bash scripts/publish.sh`. It builds the site and pushes the result to the `deploy` branch (built files only, plus `deploy.txt` with the source commit).
+2. On the server, a cron job runs `deploy/cpanel-pull.sh` every 5 minutes. When the `deploy` branch has a new commit, it downloads that exact commit and copies it into `public_html`. No passwords or tokens are involved; the repository is public.
+3. Rollback: put an earlier `deploy` commit back on the branch; the next cron run publishes it.
+
+The server log is `~/.nusaoceanic-deploy/deploy.log`. The live version is at `https://nusaoceanic.com/deploy.txt`.
+
+### One-time server setup
+
+1. **SSL.** cPanel > Security > SSL/TLS Status > Run AutoSSL (or Let's Encrypt SSL). The domain's DNS must point to the hosting server.
+2. **Pull script.** File Manager > home folder (`/home/nusaocea`) > + File > `deploy-nusaoceanic.sh` > Edit > paste the contents of `deploy/cpanel-pull.sh` > Save.
+3. **Cron job.** Advanced > Cron Jobs > Common Settings "Once Per Five Minutes" > command `/bin/bash /home/nusaocea/deploy-nusaoceanic.sh >/dev/null 2>&1` > Add New Cron Job.
+4. **Force HTTPS.** cPanel > Domains > turn on Force HTTPS Redirect for `nusaoceanic.com` once the certificate is valid. (HTTPS is not forced in `.htaccess`, so visitors are never sent to a certificate warning.)
 5. **Do not delete or overwrite the email DNS records** (MX, SPF, DKIM, DMARC) in Zone Editor. Start DMARC at `p=none`.
 
 Owner decision, 30 Nov 2026: the site goes live on `nusaoceanic.com` before placeholders are filled, because the domain has no traffic yet. The launch check below still applies before the domain is used in outreach email.
