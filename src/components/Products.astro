@@ -1,0 +1,148 @@
+---
+import SectionLabel from './SectionLabel.astro';
+import Figure from './Figure.astro';
+import { img as getImg } from '../lib/img';
+import { site, specs, images, confirmTag } from '../data/site';
+import { ph } from '../lib/ph';
+
+const c = site.confirmed;
+const squid = images.squid!;
+const octopus = images.octopus!;
+const snapper = images.snapper!;
+const crab = `Pasteurized blue swimming crab meat (<i>Portunus pelagicus</i>): jumbo lump, lump, backfin, special and claw, in 1 lb containers.${confirmTag(c.crabMeatOnSite, 'keep on site')}`;
+const tuna = `Canned tuna (${site.tunaSpecies}): solid, chunk or flakes in oil, water or brine; private label available${confirmTag(c.tunaPrivateLabel)}.${confirmTag(c.cannedTunaOnSite, 'keep on site')}`;
+const cols = [
+  ['species', 'Species'],
+  ['forms', 'Forms'],
+  ['sizes', 'Size grades'],
+  ['packing', 'Packing'],
+  ['catchMethod', 'Catch method'],
+] as const;
+---
+<section class="section" id="products" aria-labelledby="products-title">
+  <div class="wrap">
+    <SectionLabel no="02" name="Products" />
+    <h2 id="products-title" class="grid products__head">
+      <span class="display col-full">Products</span>
+      <span class="statement col-main products__statement">Frozen seafood from Indonesian waters, packed to your specification.</span>
+    </h2>
+
+    <!-- Squid leads: it has the widest range of forms and is the main second-source product. -->
+    <article class="grid prod prod--lead" aria-labelledby="p-squid">
+      <Figure class="prod__fig" src={getImg(squid.file)} alt={squid.alt} caption={squid.caption} placeholder={squid.placeholder} sizes="(min-width: 64rem) 58vw, 100vw" />
+      <div class="prod__text">
+        <h3 id="p-squid" class="h-sub prod__name">Loligo squid</h3>
+        <p>Wild-caught Indonesian squid with firm, white flesh. Available whole or cleaned, IQF or block frozen. A dependable second source for buyers who currently import from China or Thailand.</p>
+      </div>
+    </article>
+
+    <div class="grid prod-pair">
+      <article class="prod prod--a" aria-labelledby="p-octopus">
+        <Figure src={getImg(octopus.file)} alt={octopus.alt} caption={octopus.caption} placeholder={octopus.placeholder} sizes="(min-width: 64rem) 40vw, (min-width: 48rem) 50vw, 100vw" />
+        <h3 id="p-octopus" class="h3 prod__name-sm">Baby octopus</h3>
+        <p>Whole cleaned baby octopus, beak and eyes removed, IQF. Uniform sizing for foodservice and retail packs.</p>
+      </article>
+      <article class="prod prod--b" aria-labelledby="p-snapper">
+        <Figure src={getImg(snapper.file)} alt={snapper.alt} caption={snapper.caption} placeholder={snapper.placeholder} sizes="(min-width: 64rem) 45vw, (min-width: 48rem) 50vw, 100vw" />
+        <h3 id="p-snapper" class="h3 prod__name-sm">Snapper</h3>
+        <p>Wild-caught Indonesian snapper, whole or as skin-on fillets. Line- and trap-caught only, so it meets US import rules on fishing gear.</p>
+      </article>
+    </div>
+
+    <div class="specs">
+      <h3 id="specs-title" class="statement specs__title">Specifications at a glance</h3>
+      <div class="table-scroll" role="region" aria-labelledby="specs-title" tabindex="0">
+        <table class="spec-table">
+          <thead>
+            <tr>
+              <th scope="col">Product</th>
+              {cols.map(([, label]) => <th scope="col">{label}</th>)}
+            </tr>
+          </thead>
+          <tbody>
+            {specs.map((s) => (
+              <tr>
+                <th scope="row">{s.product}</th>
+                {cols.map(([key]) => <td set:html={ph(s[key])} />)}
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <p class="small muted table-hint">Scroll the table sideways to see every column.</p>
+      <p class="specs__note measure">All specifications can be adjusted: size grades, glaze, packing, labeling and private label. Ask us for a full spec sheet.</p>
+    </div>
+
+    <div class="grid more">
+      <h3 class="col-label h3 more__title">Also available through our partner network</h3>
+      <div class="col-main">
+        <ul role="list" class="rows">
+          <li class="row"><Fragment set:html={ph(crab)} /></li>
+          <li class="row"><Fragment set:html={ph(tuna)} /></li>
+        </ul>
+        <p class="more__range">The products above are our core range, not a full list. Our partners also handle other fish, cephalopods and crustaceans from Indonesian waters. Tell us the species and specification you need, and we will check availability.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .products__head { row-gap: clamp(1.25rem, 0.75rem + 1.5vw, 2.5rem); margin-bottom: clamp(3rem, 2rem + 4vw, 6rem); }
+  .products__statement { max-width: 30ch; }
+
+  .prod p { max-width: 46ch; }
+  .prod--lead { row-gap: 1.5rem; align-items: end; }
+  .prod__name { margin-bottom: 1rem; }
+  .prod__name-sm { margin: 1.5rem 0 0.75rem; }
+  @media (min-width: 64rem) {
+    .prod--lead :global(.prod__fig) { grid-column: 1 / span 7; }
+    .prod--lead .prod__text { grid-column: 9 / -1; padding-bottom: 2.5rem; }
+  }
+
+  .prod-pair { margin-top: clamp(4rem, 2.5rem + 5vw, 8rem); row-gap: 3.5rem; }
+  @media (min-width: 48rem) and (max-width: 63.99rem) {
+    .prod-pair { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (min-width: 64rem) {
+    .prod--a { grid-column: 2 / span 4; }
+    .prod--b { grid-column: 7 / -1; margin-top: clamp(6rem, 3rem + 6vw, 11rem); }
+  }
+
+  .specs { margin-top: clamp(4.5rem, 3rem + 6vw, 9rem); }
+  .specs__title { color: var(--navy); margin-bottom: 1.5rem; }
+  .table-scroll {
+    overflow-x: auto;
+    border-top: 1px solid var(--navy);
+    overscroll-behavior-x: contain;
+  }
+  .table-scroll:focus-visible { outline-offset: 4px; }
+  .spec-table {
+    width: 100%;
+    min-width: 62rem;
+    border-collapse: collapse;
+    font-size: 0.9375rem;
+    line-height: 1.5;
+  }
+  .spec-table th, .spec-table td {
+    text-align: left;
+    vertical-align: top;
+    padding: 1rem 1rem 1rem 0;
+    border-bottom: 1px solid var(--rule);
+  }
+  .spec-table thead th { font-size: var(--fs-small); font-weight: 600; color: var(--muted); padding-block: 0.875rem; }
+  .spec-table tbody th {
+    font-weight: 600;
+    color: var(--navy);
+    position: sticky;
+    left: 0;
+    background: var(--white);
+    min-width: 8.5rem;
+  }
+  .table-hint { margin-top: 0.75rem; }
+  @media (min-width: 66rem) { .table-hint { display: none; } }
+  .specs__note { margin-top: 1.5rem; }
+
+  .more { margin-top: clamp(4rem, 2.5rem + 5vw, 7.5rem); row-gap: 1.5rem; }
+  .more__title { font-size: var(--fs-body); font-weight: 600; letter-spacing: 0; max-width: 20ch; }
+  .more__range { margin-top: 1.75rem; max-width: 62ch; }
+</style>

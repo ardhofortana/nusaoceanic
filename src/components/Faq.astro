@@ -1,0 +1,102 @@
+---
+import SectionLabel from './SectionLabel.astro';
+import { site, confirmTag } from '../data/site';
+import { ph } from '../lib/ph';
+
+const faqs = [
+  {
+    q: 'Are you the manufacturer?',
+    a: 'No. Nusa Oceanic is a sourcing agent. Our partner processors produce and export the goods, and we manage the relationship for you until the goods are delivered.',
+  },
+  { q: 'Who issues the contract and invoice?', a: 'Our partner exporter. The goods ship under their name, and you pay them directly.' },
+  {
+    q: 'Why work through an agent instead of contacting a processor yourself?',
+    a: 'You get one English-speaking contact on the ground, several species from one source, and someone who checks the goods before they are loaded.',
+  },
+  {
+    q: 'Can I get samples?',
+    a: `We start with photos and video of current production. For serious inquiries we send frozen samples by courier ${site.sampleCost}.`,
+  },
+  {
+    q: 'What are the payment terms?',
+    a: `Terms are agreed with the exporter. For a first order, a common arrangement is ${site.firstOrderPayment}.`,
+  },
+  { q: 'What is the minimum order?', a: site.minimumOrder },
+  { q: 'How long from contract to shipment?', a: site.leadTime },
+  { q: 'Can you pack under our brand?', a: site.privateLabel },
+  { q: 'Which ports do you ship from?', a: 'From several Indonesian ports, depending on the product and partner, to all major US ports.' },
+  {
+    q: 'Do your products meet US import rules?',
+    a: `Yes. Our partners are FDA-registered and HACCP-certified${confirmTag(site.confirmed.partnersCertified)}, and we only offer products from fisheries the US allows. If a product cannot enter the US, we tell you before you ask for a quote.`,
+  },
+];
+---
+<section class="section" id="faq" aria-labelledby="faq-title">
+  <div class="wrap grid faq">
+    <div class="faq__side">
+      <SectionLabel no="06" name="FAQ" />
+      <h2 id="faq-title" class="display faq__title"><abbr title="Frequently asked questions">FAQ</abbr></h2>
+    </div>
+    <div class="faq__list rows">
+      {faqs.map((f) => (
+        <details class="faq__item">
+          <summary class="faq__q">
+            <span>{f.q}</span>
+            <span class="faq__icon" aria-hidden="true"></span>
+          </summary>
+          <p class="faq__a"><Fragment set:html={ph(f.a)} /></p>
+        </details>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .faq { row-gap: 2.5rem; }
+  .faq__title abbr { text-decoration: none; }
+  @media (min-width: 64rem) {
+    .faq__side { grid-column: 1 / span 4; position: sticky; top: calc(var(--header-h) + 2rem); align-self: start; }
+    .faq__list { grid-column: 5 / -1; }
+  }
+
+  .faq__item { border-bottom: 1px solid var(--rule); }
+  .faq__q {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1.5rem;
+    min-height: 3rem;
+    padding-block: 1.375rem;
+    list-style: none;
+    font-size: var(--fs-h3);
+    font-weight: 500;
+    line-height: 1.25;
+    letter-spacing: -0.025em;
+    color: var(--navy);
+  }
+  .faq__q::-webkit-details-marker { display: none; }
+  .faq__q:hover span:first-child { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.2em; }
+  .faq__q:active { opacity: 0.75; }
+
+  /* Plus that turns into a minus when open */
+  .faq__icon {
+    position: relative;
+    flex: none;
+    width: 1.125rem;
+    height: 1.125rem;
+  }
+  .faq__icon::before,
+  .faq__icon::after {
+    content: '';
+    position: absolute;
+    left: 0; right: 0; top: 50%;
+    height: 2px;
+    margin-top: -1px;
+    background: currentColor;
+    transition: transform 0.2s ease;
+  }
+  .faq__icon::after { transform: rotate(90deg); }
+  .faq__item[open] .faq__icon::after { transform: rotate(0deg); }
+
+  .faq__a { padding: 0 3rem 1.75rem 0; max-width: 62ch; }
+</style>

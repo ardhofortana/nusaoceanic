@@ -1,0 +1,132 @@
+---
+import SectionLabel from './SectionLabel.astro';
+import { site, confirmTag } from '../data/site';
+import { ph } from '../lib/ph';
+
+const steps = [
+  { title: 'Tell us what you need', text: 'Product, size grade, packing, monthly volume, destination port and timing.' },
+  {
+    title: 'Get specs and a quote',
+    text: `We send a spec sheet and a price, FOB Indonesia or CFR to your US port${confirmTag(site.confirmed.quoteTerms, 'terms')}, within ${site.quoteDays} business days.`,
+  },
+  {
+    title: 'Review samples and documents',
+    text: "We share photos and video of current production, and arrange physical samples for serious inquiries. At this stage we disclose the processor's name, FDA registration number and HACCP certificate, so you can complete your supplier verification.",
+  },
+  {
+    title: 'Contract and production',
+    text: `The contract and invoice are issued by our partner exporter, with payment terms agreed directly with them ${site.paymentTermsExample}. During production we check quality before loading: packing, labels, temperature and net weight.`,
+  },
+  {
+    title: 'Shipment and follow-up',
+    text: 'Our partner books the shipment and sends the full document set. We stay with the order until it is delivered and handle any questions with the exporter.',
+  },
+];
+---
+<section class="section" id="how" aria-labelledby="how-title">
+  <div class="wrap">
+    <SectionLabel no="03" name="How we work" />
+    <h2 id="how-title" class="grid how__head">
+      <span class="display col-full">How we work</span>
+      <span class="statement col-main">Five steps to a delivered container.</span>
+    </h2>
+
+    <ol role="list" class="steps">
+      {steps.map((s, i) => (
+        <li class="step">
+          <span class="step__no" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+          <div class="step__body">
+            <h3 class="step__title">{s.title}</h3>
+            <p class="step__text"><Fragment set:html={ph(s.text)} /></p>
+          </div>
+        </li>
+      ))}
+    </ol>
+
+    <div class="contract on-dark">
+      <h3 class="h-sub contract__title">Who you contract with</h3>
+      <p class="contract__text">
+        Nusa Oceanic is your sourcing agent. Our partner exporter is the seller on the contract and the invoice, and the goods ship under their name. Our fee is paid by the exporter, so there is no separate charge to you.
+      </p>
+    </div>
+  </div>
+</section>
+
+<style>
+  .how__head { row-gap: clamp(1.25rem, 0.75rem + 1.5vw, 2.5rem); margin-bottom: clamp(3rem, 2rem + 4vw, 6rem); }
+
+  /* Vertical list: phones, tablets and small laptops */
+  .steps { counter-reset: step; }
+  .step {
+    position: relative;
+    display: grid;
+    grid-template-columns: 3rem minmax(0, 1fr);
+    gap: 0 1rem;
+    padding-bottom: 2.25rem;
+  }
+  .step::before {
+    /* the line that joins the steps */
+    content: '';
+    position: absolute;
+    left: 0.5rem;
+    top: 2rem;
+    bottom: 0.25rem;
+    width: 1px;
+    background: var(--rule);
+  }
+  .step:last-child::before { display: none; }
+  .step__no {
+    font-size: var(--fs-small);
+    font-weight: 600;
+    color: var(--navy);
+    font-variant-numeric: tabular-nums;
+    padding-top: 0.3rem;
+  }
+  .step__title { font-size: var(--fs-h3); font-weight: 500; letter-spacing: -0.025em; line-height: 1.2; color: var(--navy); margin-bottom: 0.625rem; }
+  .step__text { max-width: 56ch; }
+
+  @media (min-width: 48rem) {
+    .step { grid-template-columns: 5rem minmax(0, 1fr); }
+  }
+
+  /* Horizontal stepper on wide screens */
+  @media (min-width: 75rem) {
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      column-gap: var(--gap);
+      border-top: 1px solid var(--navy);
+    }
+    .step {
+      display: block;
+      padding: 1.5rem 0 0;
+    }
+    .step::before {
+      left: 0;
+      top: -5px;
+      bottom: auto;
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--navy);
+      display: block !important;
+    }
+    .step__no { display: block; padding: 0 0 1.25rem; }
+    .step__title { font-size: 1.375rem; min-height: 2.4em; }
+    .step__text { font-size: 1rem; }
+  }
+
+  .contract {
+    margin-top: clamp(4rem, 2.5rem + 5vw, 8rem);
+    background: var(--navy);
+    color: var(--white);
+    padding: clamp(2rem, 1rem + 4vw, 4.5rem);
+    display: grid;
+    gap: 1.5rem;
+  }
+  .contract__title { color: var(--white); max-width: 12ch; }
+  .contract__text { font-size: var(--fs-statement); line-height: 1.35; letter-spacing: -0.02em; max-width: 34ch; }
+  @media (min-width: 64rem) {
+    .contract { grid-template-columns: 5fr 7fr; gap: var(--gap); align-items: start; }
+  }
+</style>

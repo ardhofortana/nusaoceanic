@@ -1,0 +1,78 @@
+# Nusa Oceanic website
+
+One-page static site for Nusa Oceanic, an Indonesian seafood sourcing agent. Built with [Astro](https://astro.build); the output in `dist/` is plain HTML, CSS and a small script.
+
+## Run it
+
+Requires Node 22.23 or newer.
+
+```bash
+npm install
+npm run dev        # local dev server at http://localhost:4321
+npm run build      # static build into dist/
+npm run preview    # serve dist/ locally
+npm run check:launch   # pre-launch gate, run after build
+```
+
+## Where things live
+
+| What | File |
+|---|---|
+| Every value the owner fills or confirms (all `[brackets]`) | `src/data/site.ts` |
+| Spec table rows | `src/data/site.ts` (`specs`) |
+| Images and captions | `src/data/site.ts` (`images`), files in `src/assets/img/` |
+| Sections, one component each | `src/components/` |
+| Colors, type scale, spacing | `src/styles/global.css` |
+| Header, mobile menu, form behaviour | `src/scripts/site.ts` |
+| Privacy notice | `src/pages/privacy.astro` |
+| Share image and icons | `public/` (rebuild with `node scripts/make-share-assets.mjs`) |
+
+Each section is its own component, so `/products`, `/how-we-work`, `/quality`, `/about` and `/contact` can later become separate pages by placing the same component in a new file under `src/pages/`.
+
+## Placeholders
+
+Anything still in `[square brackets]` shows on the page with a yellow highlight, so it is easy to spot in review. Fill each value in `src/data/site.ts`. Claims that only need a yes are flags under `confirmed`: set one to `true` and its `[confirm]` marker disappears everywhere it is used.
+
+## Photos
+
+All current images are **AI-generated placeholders** (Replicate, `google/nano-banana-pro`). Each carries a visible "AI placeholder" label, and the launch check fails while any remain. None of them show people, boats or facilities.
+
+To replace one with a real photo:
+
+1. Put the file in `src/assets/img/`.
+2. In `src/data/site.ts`, set that entry's `file`, `alt` and `caption`, and `placeholder: false`.
+
+The `packing`, `partnerFacility` and `founder` slots are `null`, so they stay hidden. Filling one in the same way makes it appear. A partner facility photo is always captioned "Partner facility".
+
+## Inquiry form
+
+1. Create a form with a service that emails each submission to `sales@nusaoceanic.com` (Formspree, Netlify Forms, a Cloudflare Pages Function or similar).
+2. Paste its endpoint URL into `formEndpoint` in `src/data/site.ts`.
+3. The honeypot field is named `_gotcha`, which Formspree filters automatically. Other services may need it configured.
+4. For Turnstile, put the public site key in `turnstileSiteKey`. The token only protects the form if your form service (or a Pages Function) verifies it server-side; check that before relying on it, or use the service's own CAPTCHA.
+
+Until an endpoint is set, submitting shows "This form is not connected yet. Please email sales@nusaoceanic.com", so nothing is silently lost.
+
+## Deploy (Cloudflare Pages)
+
+- Build command `npm run build`, output directory `dist`, environment variable `NODE_VERSION=22.23.5` (or newer).
+- Connect `nusaoceanic.com`, pick one canonical host (apex or `www`) and redirect the other.
+- **Do not delete or overwrite the email DNS records** (MX, SPF, DKIM, DMARC) when connecting hosting. Start DMARC at `p=none`.
+
+## Before launch
+
+`npm run build && npm run check:launch` must end with "All checks pass". It covers: no `[placeholder]` text, no AI placeholder images, no legal suffix or `legalName`, agent wording only, "red snapper" only in the labeling sentence, no excluded species, no founding year or "new company" wording, no em dashes, form endpoint, Turnstile and WhatsApp number set, sitemap, robots, share image.
+
+Still checked by hand:
+
+- [ ] Send a real inquiry; it arrives at sales@nusaoceanic.com and is not in spam
+- [ ] Email DNS records still intact after connecting hosting
+- [ ] HTTPS works; `www` and apex resolve to one canonical URL
+- [ ] Lighthouse mobile: performance, accessibility and SEO 90+
+- [ ] WhatsApp link opens the right number
+- [ ] Owner has permission to publish every real photo
+
+## Related notes
+
+- `COPY-CHANGES.md`: every place the site copy differs from the approved brief, and why.
+- `DESIGN.md`: design direction and the reason behind each major decision.

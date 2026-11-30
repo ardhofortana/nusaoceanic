@@ -1,0 +1,101 @@
+---
+import WaveMark from './WaveMark.astro';
+import { site, waLink } from '../data/site';
+import { ph } from '../lib/ph';
+
+interface Props { home?: boolean }
+const { home = true } = Astro.props;
+const wa = waLink();
+---
+<footer class="footer on-dark">
+  <div class="wrap">
+    <div class="footer__top">
+      <p class="footer__brand">
+        <WaveMark size={40} />
+        <span>Nusa Oceanic</span>
+      </p>
+      <a class="footer__top-link" href={home ? '#top' : '/'}>{home ? 'Back to top' : 'Home'}</a>
+    </div>
+
+    <div class="footer__grid">
+      <p class="footer__line">
+        Indonesian seafood sourcing agent<br />
+        <Fragment set:html={ph(`${site.city}, Indonesia`)} />
+      </p>
+      <ul role="list" class="footer__contact">
+        <li><a href={`mailto:${site.email}`}>{site.email}</a></li>
+        <li>
+          {wa ? (
+            <a href={wa}>WhatsApp <Fragment set:html={ph(site.whatsappDisplay)} /></a>
+          ) : (
+            <span>WhatsApp <Fragment set:html={ph(site.whatsappDisplay)} /></span>
+          )}
+        </li>
+      </ul>
+      <p class="footer__note">
+        Nusa Oceanic is a trade name. Sales contracts and invoices are issued by our partner exporters.
+      </p>
+    </div>
+
+    <p class="footer__legal">
+      <span>© 2026 Nusa Oceanic</span>
+      <span aria-hidden="true">·</span>
+      <a href="/privacy">Privacy notice</a>
+    </p>
+  </div>
+</footer>
+
+<style>
+  .footer {
+    background: var(--navy);
+    color: var(--white);
+    padding-block: clamp(3.5rem, 2rem + 5vw, 6.5rem) 2rem;
+  }
+  .footer a { color: var(--white); }
+  .footer__top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 1.5rem;
+    flex-wrap: wrap;
+    padding-bottom: clamp(2.5rem, 1.5rem + 3vw, 4.5rem);
+    border-bottom: 1px solid var(--rule-on-navy);
+  }
+  .footer__brand {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    font-size: var(--fs-sub);
+    font-weight: 500;
+    letter-spacing: -0.045em;
+    line-height: 1;
+  }
+  .footer__top-link {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+    font-weight: 500;
+  }
+  .footer__grid {
+    display: grid;
+    gap: 1.5rem;
+    padding-block: 2rem 3rem;
+    color: var(--muted-on-navy);
+  }
+  .footer__contact li + li { margin-top: 0.5rem; }
+  .footer__contact a, .footer__contact span { display: inline-flex; align-items: center; min-height: 2.75rem; }
+  .footer__contact a { color: var(--white); }
+  .footer__note { max-width: 40ch; }
+  @media (min-width: 48rem) {
+    .footer__grid { grid-template-columns: 1fr 1fr 1.4fr; }
+  }
+  .footer__legal {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 0.75rem;
+    align-items: center;
+    font-size: var(--fs-small);
+    color: var(--muted-on-navy);
+  }
+  .footer__legal a { display: inline-flex; align-items: center; min-height: 2.75rem; }
+</style>

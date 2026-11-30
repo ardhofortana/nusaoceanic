@@ -1,0 +1,76 @@
+---
+import SectionLabel from './SectionLabel.astro';
+import { site, confirmTag } from '../data/site';
+import { ph } from '../lib/ph';
+
+const reasons = [
+  {
+    title: 'Close to the source',
+    text: "Our partners source from fishing communities along Indonesia's coasts and process close to where the catch is landed. The goods come straight from the partner that processes and exports them, with Nusa Oceanic as your only intermediary.",
+  },
+  {
+    title: 'Ready for the US market',
+    text: `Our partners are HACCP-certified and FDA-registered${confirmTag(site.confirmed.partnersCertified)}. Catch method and origin are documented for every lot.`,
+  },
+  {
+    title: 'One contact, several species',
+    text: 'Squid, octopus, snapper and other species through one sourcing partner who answers in English and knows your requirements.',
+  },
+];
+---
+<section class="section" id="why" aria-labelledby="why-title">
+  <div class="wrap grid">
+    <div class="col-label"><SectionLabel no="01" name="Why us" /></div>
+    <h2 id="why-title" class="h-sub col-wide why__title">Why buyers work with us</h2>
+  </div>
+
+  <div class="wrap">
+    <ol role="list" class="rows why__rows">
+      {reasons.map((r, i) => (
+        <li class="row why__row">
+          <span class="why__no" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+          <h3 class="h3">{r.title}</h3>
+          <p class="why__text"><Fragment set:html={ph(r.text)} /></p>
+        </li>
+      ))}
+    </ol>
+  </div>
+
+  <div class="why__indonesia section--sand">
+    <div class="wrap grid">
+      <h3 class="col-label why__ind-title">Why Indonesia</h3>
+      <p class="statement col-main">
+        Indonesia is one of the world's leading seafood producers, and many US importers already buy Indonesian crab meat, tuna and snapper. For squid and octopus, it is a reliable second source alongside China, Thailand and Vietnam.
+      </p>
+    </div>
+  </div>
+</section>
+
+<style>
+  .why__title { max-width: 16ch; margin-bottom: clamp(2.5rem, 1.5rem + 4vw, 5rem); }
+  .why__row { display: grid; gap: 0.75rem; }
+  .why__no { font-size: var(--fs-small); font-weight: 500; color: var(--muted); font-variant-numeric: tabular-nums; }
+  .why__text { max-width: 52ch; }
+  @media (min-width: 48rem) {
+    .why__row { grid-template-columns: 4rem minmax(0, 1fr) minmax(0, 1.4fr); column-gap: var(--gap); align-items: baseline; padding-block: 2.25rem; }
+  }
+  @media (min-width: 64rem) {
+    .why__row { grid-template-columns: repeat(12, minmax(0, 1fr)); }
+    .why__no { grid-column: 1 / span 3; }
+    .why__row .h3 { grid-column: 4 / span 4; }
+    .why__text { grid-column: 8 / -1; }
+  }
+
+  .why__indonesia {
+    margin-top: var(--section-y);
+    margin-bottom: calc(var(--section-y) * -1);
+    padding-block: clamp(3.5rem, 2rem + 5vw, 7rem);
+  }
+  .why__ind-title {
+    font-size: var(--fs-small);
+    font-weight: 600;
+    color: var(--navy);
+    margin-bottom: 1.25rem;
+    padding-top: 0.6em;
+  }
+</style>

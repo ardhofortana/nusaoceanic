@@ -1,0 +1,5 @@
+---
+interface Props { no: string; name: string }
+const { no, name } = Astro.props;
+---
+<p class="label" aria-hidden="true"><span class="label__no">{no}</span><span>{name}</span></p>

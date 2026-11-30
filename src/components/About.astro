@@ -1,0 +1,69 @@
+---
+import SectionLabel from './SectionLabel.astro';
+import Figure from './Figure.astro';
+import { site, images } from '../data/site';
+import { img as getImg } from '../lib/img';
+import { ph } from '../lib/ph';
+
+const founderPhoto = images.founder;
+---
+<section class="section" id="about" aria-labelledby="about-title">
+  <div class="wrap grid about">
+    <div class="col-label"><SectionLabel no="05" name="About" /></div>
+    <div class="col-main">
+      <h2 id="about-title" class="h-sub about__title">A sourcing partner on the ground in Indonesia.</h2>
+      <p class="statement about__lead">
+        <Fragment set:html={ph(`Nusa Oceanic is an Indonesian seafood sourcing agent based in ${site.city}, Indonesia. We help importers and distributors find reliable processors, get clear specifications and keep orders on track until they are delivered.`)} />
+      </p>
+      <p class="about__p">We are on the ground in Indonesia and deal with established processors directly, so your questions get quick, straight answers.</p>
+    </div>
+  </div>
+
+  <div class="wrap grid about__blocks">
+    <div class="about__block about__block--a">
+      <h3 class="h3">How we are set up</h3>
+      <p>
+        Nusa Oceanic does not own a processing plant. We work as your agent with a small network of partner processors and exporters in Indonesia. Our partners produce, pack and export the goods. Sales contracts, invoices and export documents are issued in their name. We stay involved at every step: specifications, samples, quality checks before loading, and follow-up after delivery.
+      </p>
+    </div>
+    <div class="about__block about__block--b">
+      <h3 class="h3">What we care about</h3>
+      <p>
+        What we quote is what you receive: species, size, glaze and net weight. Catch area and catch method are documented for every lot. If we cannot supply something, or a product cannot enter the US, we tell you up front.
+      </p>
+    </div>
+  </div>
+
+  <div class="wrap grid">
+    <div class:list={['col-main founder', { 'founder--photo': founderPhoto }]}>
+      {founderPhoto && (
+        <Figure class="founder__photo" src={getImg(founderPhoto.file)} alt={founderPhoto.alt} caption={founderPhoto.caption} placeholder={founderPhoto.placeholder} widths={[320, 640]} sizes="12rem" />
+      )}
+      <h3 class="founder__label">Founder</h3>
+      <p class="founder__name"><Fragment set:html={ph(`${site.founderName}, Founder.`)} /></p>
+      <p class="founder__bio"><Fragment set:html={ph(site.founderBio)} /></p>
+    </div>
+  </div>
+</section>
+
+<style>
+  .about__title { margin-bottom: clamp(1.5rem, 1rem + 2vw, 2.75rem); max-width: 14ch; }
+  .about__lead { max-width: 34ch; }
+  .about__p { margin-top: 1.5rem; max-width: 56ch; }
+
+  .about__blocks { margin-top: clamp(3.5rem, 2rem + 5vw, 7rem); row-gap: 2.5rem; }
+  .about__block { border-top: 1px solid var(--rule); padding-top: 1.5rem; }
+  .about__block .h3 { margin-bottom: 0.875rem; }
+  .about__block p { max-width: 52ch; }
+  @media (min-width: 48rem) and (max-width: 63.99rem) { .about__blocks { grid-template-columns: 1fr 1fr; } }
+  @media (min-width: 64rem) {
+    .about__block--a { grid-column: 4 / span 5; }
+    .about__block--b { grid-column: 9 / -1; }
+  }
+
+  .founder { margin-top: clamp(3rem, 2rem + 3vw, 5rem); padding-top: 1.5rem; border-top: 1px solid var(--rule); }
+  .founder__label { font-size: var(--fs-small); font-weight: 600; color: var(--muted); margin-bottom: 0.75rem; }
+  .founder__name { font-size: var(--fs-h3); font-weight: 500; letter-spacing: -0.02em; color: var(--navy); }
+  .founder__bio { margin-top: 0.5rem; max-width: 56ch; }
+  .founder :global(.founder__photo) { width: 12rem; margin-bottom: 1.5rem; }
+</style>

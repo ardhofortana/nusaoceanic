@@ -1,0 +1,113 @@
+// Every value the owner must fill or confirm lives in this file.
+// Anything still in [square brackets] is shown highlighted on the page,
+// and `npm run check:launch` fails until it is gone.
+
+export const site = {
+  name: 'Nusa Oceanic',
+  url: 'https://nusaoceanic.com',
+  email: 'sales@nusaoceanic.com',
+
+  // Location and contact
+  city: '[City]',
+  street: '[street]',
+  postalCode: '[postal code]',
+  whatsappDisplay: '[+62 …]',
+  // Digits only, no + or spaces, e.g. 6281234567890. Leave '' until known.
+  whatsappNumber: '',
+
+  // Founder
+  founderName: '[Your name]',
+  founderEmail: '[yourname]@nusaoceanic.com',
+  founderBio:
+    '[One or two sentences about yourself, e.g. background, why you started Nusa Oceanic, languages spoken.]',
+
+  // Set to true once the owner has confirmed the claim. While false, the
+  // claim is followed by a visible [confirm] marker.
+  confirmed: {
+    partnersCertified: false, // HACCP-certified and FDA-registered (hero, reasons, FAQ, meta)
+    quoteTerms: false, // FOB Indonesia or CFR to your US port
+    tunaDolphinSafeIssuer: false, // "Partner cannery" issues dolphin-safe documentation
+    crabMeatOnSite: false, // keep pasteurized crab meat on the site
+    cannedTunaOnSite: false, // keep canned tuna on the site
+    tunaPrivateLabel: false,
+  },
+
+  // Quote and order terms
+  replyTime: 'one business day [adjust]',
+  quoteDays: '[2]',
+  paymentTermsExample: '[e.g. deposit plus balance against documents]',
+  sampleCost: '[confirm who pays]',
+  firstOrderPayment:
+    '[30% deposit and 70% against a copy of the bill of lading, or a letter of credit at sight] [confirm]',
+  minimumOrder:
+    '[One 20 ft reefer container per order; mixed containers of several products are possible] [confirm]',
+  leadTime: '[3 to 5 weeks, depending on product and season] [confirm]',
+  privateLabel: '[Yes, private label packing is available for orders of one container or more] [confirm]',
+  inspectionCost: '[confirm who pays]',
+  tunaSpecies: 'skipjack or yellowfin [confirm]',
+
+  // Privacy notice
+  privacyLastUpdated: '[date of launch]',
+
+  // Inquiry form. Paste the Formspree (or similar) endpoint URL here.
+  formEndpoint: '',
+  // Cloudflare Turnstile site key (public). Leave '' until set up.
+  turnstileSiteKey: '',
+} as const;
+
+export const mailingAddress = () =>
+  `${site.street}, ${site.city}, ${site.postalCode}, Indonesia`;
+
+export const confirmTag = (ok: boolean, what = '') =>
+  ok ? '' : what ? ` [confirm: ${what}]` : ' [confirm]';
+
+export const waLink = () =>
+  site.whatsappNumber ? `https://wa.me/${site.whatsappNumber}` : '';
+
+// Specification table. Bracketed values are examples to replace.
+export const specs = [
+  {
+    product: 'Loligo squid',
+    species: '<i>Uroteuthis</i> spp. (Loligo) [confirm species]',
+    forms: 'Whole round; cleaned tube and tentacles; tubes; rings',
+    sizes: '[e.g. U/5, 5/10, 10/20 pcs/kg]',
+    packing: '[e.g. 1 kg IQF bags x 10 per carton; 2 kg blocks x 6]',
+    catchMethod: '[e.g. jigging / light lift net]',
+  },
+  {
+    product: 'Baby octopus',
+    species: '<i>Amphioctopus</i> spp. [confirm species]',
+    forms: 'Whole cleaned, IQF',
+    sizes: '[e.g. 20/40, 40/60, 60/80 pcs/kg]',
+    packing: '[e.g. 1 kg bags x 10 per carton]',
+    catchMethod: '[confirm]',
+  },
+  {
+    product: 'Snapper',
+    species: '<i>Lutjanus malabaricus</i>, <i>L. argentimaculatus</i> [confirm species]',
+    forms: 'Whole round; gutted and scaled; skin-on fillets',
+    sizes: '[whole: 300–500 g, 500–1,000 g, 1–2 kg; fillets: 4–6, 6–8, 8–10 oz]',
+    packing: '[e.g. IQF, individually vacuum-packed fillets, 10 lb cartons]',
+    catchMethod: 'Bottom longline or traps [confirm]',
+  },
+];
+
+// Images. Files live in src/assets/img/. `placeholder: true` marks an
+// AI-generated stand-in: it shows a visible "AI placeholder" label and blocks
+// launch until replaced with a real photo supplied by the owner.
+// To use a real photo: put the file in src/assets/img/, set `file` to its name,
+// write the alt text and caption, and set `placeholder: false`.
+export type Img = { file: string; alt: string; caption: string; placeholder: boolean };
+
+export const images: Record<string, Img | null> = {
+  hero: { file: 'hero-sea.jpg', alt: 'Open sea at early morning', caption: 'Open sea', placeholder: true },
+  squid: { file: 'squid.jpg', alt: 'Whole Loligo squid on crushed ice', caption: 'Loligo squid', placeholder: true },
+  octopus: { file: 'octopus.jpg', alt: 'Whole cleaned baby octopus on crushed ice', caption: 'Baby octopus', placeholder: true },
+  snapper: { file: 'snapper.jpg', alt: 'Whole snapper on crushed ice', caption: 'Snapper', placeholder: true },
+  water: { file: 'water.jpg', alt: '', caption: 'Background image', placeholder: true },
+
+  // Slots below stay hidden until the owner supplies a real photo.
+  packing: null, // shown next to "Checks before loading"
+  partnerFacility: null, // shown in Quality; its caption is always "Partner facility"
+  founder: null, // shown beside the founder's name
+};

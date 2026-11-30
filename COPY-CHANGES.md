@@ -1,0 +1,19 @@
+# Copy changes from the approved brief
+
+The site uses the brief's copy word for word, except for the changes below. Each was reviewed with the owner before the build. No fact, number or promise was added.
+
+| # | Where | Brief | Site | Why |
+|---|---|---|---|---|
+| 1 | Hero subheadline, Home meta description | "…with HACCP-certified processors in Indonesia, …" | Same sentence with a `[confirm]` marker after the claim | The same claim carries `[confirm]` in "Ready for the US market" and the FAQ. The hero is the first thing a buyer reads, so it must not state as fact what the rest of the site still marks as unconfirmed. The marker disappears once `confirmed.partnersCertified` is `true`. |
+| 2 | Why us, "Close to the source" | "You buy from the processor, not through a chain of traders." | "The goods come straight from the partner that processes and exports them, with Nusa Oceanic as your only intermediary." | The original contradicts the agent model stated elsewhere (you contract with the partner exporter, through an agent). |
+| 3 | Why us, section title | "Three reasons to work with us" | "Why buyers work with us" | Counting the items in the heading is a template pattern; the three reasons stay unchanged. |
+| 4 | Why us, reasons; About, "What we care about" | Bold lead-in + sentence ("**Accurate specs.** What we quote…") | Reasons: real `h3` headings. Values: one short paragraph | Bold lead-ins that repeat the sentence are a common AI-writing pattern. The values paragraph keeps every original sentence. |
+| 5 | About, second paragraph | "What we bring is local presence, direct access to established processors, and quick, honest answers to every question." | "We are on the ground in Indonesia and deal with established processors directly, so your questions get quick, straight answers." | Same three points without the forced list of three; "every question" was a promise with no limit. |
+| 6 | How we work, headline | "From first email to delivered container, in five steps." | "Five steps to a delivered container." | "From X to Y" appeared five times across the site. Kept once, in the Quality headline ("Documented from catch to container"). |
+| 7 | About, first paragraph | "…keep orders on track from quote to delivery." | "…keep orders on track until they are delivered." | Same as 6. |
+| 8 | FAQ, "Are you the manufacturer?" | "…we manage the relationship for you from quote to delivery." | "…we manage the relationship for you until the goods are delivered." | Same as 6. |
+| 9 | Products, crab meat and canned tuna | Internal owner notes in brackets | `[confirm: keep on site]` | Internal notes stay out of a public repo and site; the marker still blocks launch until the owner decides. |
+
+## Added interface text
+
+Short labels that are not marketing copy: section index labels ("01 Why us"), "Inquiry form", "Fields marked * are required", "(optional)", "Select a country", "Choose at least one product", "Inquiry sent", "Sending…", the form error messages, "Scroll the table sideways to see every column", "Back to top", "Skip to content", and the "AI placeholder" image labels.

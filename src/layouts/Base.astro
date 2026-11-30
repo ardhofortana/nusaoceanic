@@ -1,0 +1,78 @@
+---
+import '@fontsource-variable/albert-sans/wght.css';
+import '../styles/global.css';
+import fontUrl from '@fontsource-variable/albert-sans/files/albert-sans-latin-wght-normal.woff2?url';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import { site } from '../data/site';
+
+interface Props {
+  title: string;
+  description: string;
+  path?: string;
+  home?: boolean;
+  overHero?: boolean;
+}
+const { title, description, path = '/', home = true, overHero = false } = Astro.props;
+const canonical = new URL(path, site.url).href;
+const ogImage = new URL('/og.png', site.url).href;
+
+const orgLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Organization',
+  name: site.name,
+  url: site.url,
+  email: site.email,
+  logo: new URL('/icon-512.png', site.url).href,
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: site.street,
+    addressLocality: site.city,
+    postalCode: site.postalCode,
+    addressCountry: 'ID',
+  },
+};
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <script is:inline>document.documentElement.classList.add('js');</script>
+    <link rel="preload" href={fontUrl} as="font" type="font/woff2" crossorigin />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <meta name="theme-color" content="#0B2E4A" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Nusa Oceanic" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Nusa Oceanic wordmark on navy" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImage} />
+
+    <script type="application/ld+json" set:html={JSON.stringify(orgLd)} />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <Header overHero={overHero} home={home} />
+    <main id="main">
+      <slot />
+    </main>
+    <Footer home={home} />
+    <script>
+      import '../scripts/site.ts';
+    </script>
+  </body>
+</html>

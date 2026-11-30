@@ -1,0 +1,127 @@
+---
+import SectionLabel from './SectionLabel.astro';
+import Figure from './Figure.astro';
+import { site, confirmTag, images } from '../data/site';
+import { img as getImg } from '../lib/img';
+import { ph } from '../lib/ph';
+
+// Optional owner photos: each slot renders only when a real photo is set.
+const facility = images.partnerFacility;
+const packing = images.packing;
+
+const docs = [
+  ['HACCP certificate', 'Indonesian Ministry of Marine Affairs and Fisheries (KKP)', 'Before the first order'],
+  ['FDA food facility registration', 'US Food and Drug Administration', 'Number shared at quote stage'],
+  ['Health certificate', 'Indonesian Quarantine Agency', 'Every shipment'],
+  ['Certificate of origin', 'Indonesian authorities', 'Every shipment'],
+  ['Catch documentation: species, catch area, fishing gear', 'Partner processor', 'Every lot'],
+  ['Commercial invoice, packing list, bill of lading', 'Partner exporter', 'Every shipment'],
+  ['Dolphin-safe documentation (canned tuna only)', `Partner cannery${confirmTag(site.confirmed.tunaDolphinSafeIssuer)}`, 'Every shipment'],
+];
+const checks = [
+  'Core temperature at −18 °C or below',
+  'Glaze percentage and net weight against the spec sheet',
+  'Size grading, packing and labels',
+  'Photos of each check sent to you before the container is sealed',
+];
+---
+<section class="section section--sand" id="quality" aria-labelledby="quality-title">
+  <div class="wrap">
+    <SectionLabel no="04" name="Quality" />
+    <h2 id="quality-title" class="grid q__head">
+      <span class="display col-full">Quality</span>
+      <span class="statement col-main">Documented from catch to container.</span>
+    </h2>
+
+    <div class="grid">
+      <p class="col-main q__intro">
+        Every product we offer to the US comes from a processor that meets US import requirements. You receive the documents below, and we share certificates before you place an order.
+      </p>
+    </div>
+
+    <table class="docs">
+      <caption class="sr-only">Documents you receive</caption>
+      <thead>
+        <tr><th scope="col">Document</th><th scope="col">Issued by</th><th scope="col">When you get it</th></tr>
+      </thead>
+      <tbody>
+        {docs.map(([doc, by, when]) => (
+          <tr>
+            <th scope="row">{doc}</th>
+            <td data-label="Issued by"><span><Fragment set:html={ph(by)} /></span></td>
+            <td data-label="When you get it"><span>{when}</span></td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+
+    {facility && (
+      <div class="grid q__photo">
+        <Figure class="col-wide" src={getImg(facility.file)} alt={facility.alt} caption="Partner facility" placeholder={facility.placeholder} sizes="(min-width: 64rem) 75vw, 100vw" />
+      </div>
+    )}
+
+    <div class="grid q__rules">
+      <div class="q__rule">
+        <h3 class="h3">Fishing gear and US rules</h3>
+        <p>We only offer products from fisheries that may be imported into the US under the Marine Mammal Protection Act. For example, our snapper is line- or trap-caught, never gillnet-caught.</p>
+      </div>
+      <div class="q__rule">
+        <h3 class="h3">Labeling</h3>
+        <p>Labels use FDA-accepted market names and show the country of origin. Indonesian <i>Lutjanus</i> species are labeled “snapper”, not “red snapper”.</p>
+      </div>
+    </div>
+
+    <div class="grid q__checks">
+      <h3 class="col-label h3">Checks before loading</h3>
+      <div class="col-main">
+        <ol role="list" class="rows">
+          {checks.map((c, i) => (
+            <li class="row q__check"><span class="q__no" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span><span>{c}</span></li>
+          ))}
+        </ol>
+        {packing && (
+          <Figure class="q__packing" src={getImg(packing.file)} alt={packing.alt} caption={packing.caption} placeholder={packing.placeholder} sizes="(min-width: 64rem) 55vw, 100vw" />
+        )}
+        <p class="q__inspect"><Fragment set:html={ph(`Independent inspection, for example by SGS, can be arranged on request ${site.inspectionCost}.`)} /></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .q__head { row-gap: clamp(1.25rem, 0.75rem + 1.5vw, 2.5rem); margin-bottom: clamp(2rem, 1.5rem + 2vw, 3.5rem); }
+  .q__intro { max-width: 58ch; margin-bottom: clamp(2.5rem, 1.5rem + 3vw, 4.5rem); }
+
+  .docs { width: 100%; border-collapse: collapse; border-top: 1px solid var(--navy); }
+  .docs th, .docs td { text-align: left; vertical-align: top; padding: 1.125rem 1.5rem 1.125rem 0; border-bottom: 1px solid var(--rule); }
+  .docs thead th { font-size: var(--fs-small); font-weight: 600; color: var(--muted); padding-block: 0.875rem; }
+  .docs tbody th { font-weight: 600; color: var(--navy); width: 40%; }
+
+  /* Phones: each document becomes a stacked block */
+  @media (max-width: 47.99rem) {
+    .docs thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+    .docs, .docs tbody, .docs tr, .docs th, .docs td { display: block; width: 100%; }
+    .docs tr { padding-block: 1rem; border-bottom: 1px solid var(--rule); }
+    .docs th, .docs td { border: 0; padding: 0; }
+    .docs tbody th { width: auto; margin-bottom: 0.5rem; }
+    .docs td { display: grid; grid-template-columns: 8.5rem minmax(0, 1fr); gap: 0.75rem; font-size: 0.9375rem; }
+    .docs td::before { content: attr(data-label); color: var(--muted); font-size: var(--fs-small); padding-top: 0.1rem; }
+  }
+
+  .q__rules { margin-top: clamp(3.5rem, 2rem + 5vw, 7rem); row-gap: 2.5rem; }
+  .q__rule .h3 { margin-bottom: 0.75rem; }
+  .q__rule p { max-width: 48ch; }
+  @media (min-width: 48rem) and (max-width: 63.99rem) { .q__rules { grid-template-columns: 1fr 1fr; } }
+  @media (min-width: 64rem) {
+    .q__rule:first-child { grid-column: 4 / span 4; }
+    .q__rule:last-child { grid-column: 9 / -1; }
+  }
+
+  .q__checks { margin-top: clamp(3.5rem, 2rem + 5vw, 7rem); row-gap: 1.25rem; }
+  .q__check { display: grid; grid-template-columns: 3rem minmax(0, 1fr); padding-block: 1.125rem; }
+  .q__no { font-size: var(--fs-small); font-weight: 600; color: var(--navy); font-variant-numeric: tabular-nums; padding-top: 0.15rem; }
+  .q__inspect { margin-top: 1.5rem; color: var(--muted); }
+  .q__photo { margin-top: clamp(3rem, 2rem + 4vw, 6rem); }
+  :global(.q__packing) { margin-top: 2rem; }
+</style>

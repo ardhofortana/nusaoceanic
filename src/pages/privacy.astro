@@ -1,0 +1,33 @@
+---
+import Base from '../layouts/Base.astro';
+import { site } from '../data/site';
+import { ph } from '../lib/ph';
+---
+<Base
+  title="Privacy Notice | Nusa Oceanic"
+  description="How Nusa Oceanic uses the details you send through the inquiry form."
+  path="/privacy"
+  home={false}
+>
+  <section class="section privacy">
+    <div class="wrap grid">
+      <div class="col-main">
+        <h1 class="h-sub privacy__title">Privacy notice</h1>
+        <div class="prose privacy__body">
+          <p>
+            Nusa Oceanic collects the details you enter in our inquiry form: name, company, country, email, phone and your message. We use them only to answer your inquiry and to follow up on a possible order. We do not sell or share your details. When an inquiry turns into a quotation, we may share the relevant details with the partner exporter who will quote and supply the goods. You can ask us to delete your details at any time by writing to <a href={`mailto:${site.email}`}>{site.email}</a>.
+          </p>
+          <p class="small muted"><Fragment set:html={ph(`Last updated: ${site.privacyLastUpdated}`)} /></p>
+        </div>
+        <p class="privacy__back"><a href="/">Back to the home page</a></p>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .privacy__title { margin-bottom: 2rem; }
+  .privacy__body { max-width: 62ch; }
+  .privacy__back { margin-top: 3rem; }
+  .privacy__back a { display: inline-flex; align-items: center; min-height: 2.75rem; }
+</style>

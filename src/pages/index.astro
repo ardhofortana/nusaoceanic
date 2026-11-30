@@ -1,0 +1,27 @@
+---
+import Base from '../layouts/Base.astro';
+import Hero from '../components/Hero.astro';
+import Why from '../components/Why.astro';
+import Products from '../components/Products.astro';
+import QuoteCta from '../components/QuoteCta.astro';
+import HowWeWork from '../components/HowWeWork.astro';
+import Quality from '../components/Quality.astro';
+import About from '../components/About.astro';
+import Faq from '../components/Faq.astro';
+import Contact from '../components/Contact.astro';
+import { site, confirmTag } from '../data/site';
+
+const title = 'Nusa Oceanic | Indonesian Seafood Sourcing Agent';
+const description = `Frozen squid, octopus, snapper and more from HACCP-certified Indonesian processors${confirmTag(site.confirmed.partnersCertified)}. Clear specs, US-ready documents, one contact.`;
+---
+<Base title={title} description={description} path="/" overHero>
+  <Hero />
+  <Why />
+  <Products />
+  <QuoteCta />
+  <HowWeWork />
+  <Quality />
+  <About />
+  <Faq />
+  <Contact />
+</Base>

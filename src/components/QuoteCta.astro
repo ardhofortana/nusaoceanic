@@ -1,0 +1,24 @@
+---
+import { site } from '../data/site';
+import { ph } from '../lib/ph';
+
+const text = `Tell us the product, size and volume you need. We reply within ${site.replyTime} with specifications, a price range and sample options.`;
+---
+<aside class="quote section--sand" aria-label="Request a quote">
+  <div class="wrap grid quote__inner">
+    <p class="statement col-main quote__text"><Fragment set:html={ph(text)} /></p>
+    <div class="quote__action">
+      <a class="btn btn--primary" href="#contact">Request a quote</a>
+    </div>
+  </div>
+</aside>
+
+<style>
+  .quote { padding-block: clamp(3.5rem, 2rem + 5vw, 7rem); }
+  .quote__inner { row-gap: 2rem; align-items: end; }
+  .quote__text { color: var(--navy); max-width: 32ch; }
+  @media (min-width: 64rem) {
+    .quote__text { grid-column: 4 / span 6; }
+    .quote__action { grid-column: 10 / -1; justify-self: end; }
+  }
+</style>

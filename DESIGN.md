@@ -1,0 +1,27 @@
+# Design direction
+
+Reading this as: a B2B credibility site for US seafood buyers, in an editorial large-type style with a spec-sheet structure. Dial: ENERGY 2 / RHYTHM 2 / MOTION 1.
+
+- **ENERGY 2:** large, tight headings and a full-bleed photo hero say hello clearly; the palette and body stay calm, as the brief asks ("clean, calm, trustworthy, not flashy").
+- **RHYTHM 2:** a consistent left index column and ruled rows, with deliberate breaks: sand bands, the navy "Who you contract with" panel, the photo-backed Contact section.
+- **MOTION 1:** hover and focus states, the FAQ icon, the header turning solid. No scroll animation, nothing that loops.
+
+## Reference
+
+The owner liked the hero, typography and spacing of the Nordå Framer template (norda.framer.website). Taken as inspiration, not copied: full-bleed photo hero with the headline bottom-left and a small caption bottom-right, a large-type scale with negative tracking, a narrow text column offset to the right of a section index, generous section spacing, ruled accordion rows. Not taken: its corner "+" marks, zigzag logo, slide counter, hidden desktop menu, marquee, partner logo grid, testimonials.
+
+## Decisions and reasons
+
+| Decision | Reason |
+|---|---|
+| Palette navy `#0B2E4A`, teal `#127C8C`, sand `#F5F2EC`, ink `#1E2A33`, white | From the brief. Teal is the only accent, used for the primary "Request a quote" action and focus rings; links use a darker teal `#0E6B79` so they pass AA on sand too. |
+| Light theme only, no toggle | The owner's brief fixes a light palette for a B2B credibility site; there is no user need for a dark mode. |
+| Albert Sans (variable, self-hosted) | Brief asks for one clean Google Fonts sans. Albert Sans is the reference's face, reads well at 18px, and has the tight, confident large sizes the hero needs. Self-hosted so no third-party request blocks render. |
+| Type scale 120 / 92 / 64 / 36 / 18 / 14 px (fluid down to 56 / 42 / 34 / 22 / 17 / 14 on phones) | Measured from the reference and mapped to the brief: one-word section names large, the brief's sentence headlines as 36px statements, body at the brief's 17–18px. |
+| Section index ("01 Why us") and hairline ruled rows | Identity motif. The buyer's world is spec sheets, document lists and lot numbers; the page reads like one. Used for reasons, steps, documents, checks and FAQ. |
+| Squid gets the large product slot; octopus and snapper share a staggered row | Squid has the widest range of forms and leads the "second source" story; octopus and snapper are equal to each other. |
+| Navy panel for "Who you contract with" | The most important honesty point on the site (you contract with the exporter, the agent's fee is paid by the exporter) gets the strongest contrast block. |
+| Dark gradient over the hero photo | Readability only: keeps white text at or above WCAG AA over the bright sky and sea (measured). |
+| Wave mark: a circle crossed by one wave | Brief allows "a simple wave mark". Horizon plus sea, drawn to differ from the reference's zigzag mark. |
+| Radius 4px on buttons, inputs and the form panel; 0 on images and sections | One small radius for controls only, so photos and bands keep straight edges. |
+| No shadows, glass or glow | Nothing on the page needs elevation; ruled lines and color bands do the separating. |
