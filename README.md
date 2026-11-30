@@ -53,11 +53,19 @@ The `packing`, `partnerFacility` and `founder` slots are `null`, so they stay hi
 
 Until an endpoint is set, submitting shows "This form is not connected yet. Please email sales@nusaoceanic.com", so nothing is silently lost.
 
-## Deploy (Cloudflare Pages)
+## Deploy (cPanel hosting)
 
-- Build command `npm run build`, output directory `dist`, environment variable `NODE_VERSION=22.23.5` (or newer).
-- Connect `nusaoceanic.com`, pick one canonical host (apex or `www`) and redirect the other.
-- **Do not delete or overwrite the email DNS records** (MX, SPF, DKIM, DMARC) when connecting hosting. Start DMARC at `p=none`.
+The site is hosted on the owner's cPanel account (LiteSpeed). `public/.htaccess` ships with the build and handles clean URLs (`/privacy`), `www` to apex, the 404 page, caching and basic security headers.
+
+1. **SSL first.** cPanel > Security > SSL/TLS Status > Run AutoSSL (or Let's Encrypt SSL). The domain's DNS must point to the hosting server.
+2. `npm run build`, then zip the **contents** of `dist/` (including the hidden `.htaccess` files).
+3. cPanel > File Manager > `public_html` > Settings > tick "Show Hidden Files". Upload the zip into `public_html`, right-click > Extract, then delete the zip.
+4. cPanel > Domains > turn on **Force HTTPS Redirect** for `nusaoceanic.com` once the certificate is valid. (HTTPS is not forced in `.htaccess`, so visitors are never sent to a certificate warning.)
+5. **Do not delete or overwrite the email DNS records** (MX, SPF, DKIM, DMARC) in Zone Editor. Start DMARC at `p=none`.
+
+Owner decision, 30 Nov 2026: the site goes live on `nusaoceanic.com` before placeholders are filled, because the domain has no traffic yet. The launch check below still applies before the domain is used in outreach email.
+
+Cloudflare Pages also works: build command `npm run build`, output `dist`, `NODE_VERSION=22.23.5`.
 
 ## Before launch
 

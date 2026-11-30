@@ -1,0 +1,30 @@
+---
+import Base from '../layouts/Base.astro';
+---
+<Base
+  title="Page not found | Nusa Oceanic"
+  description="This page does not exist on nusaoceanic.com."
+  path="/404"
+  home={false}
+  noindex
+>
+  <section class="section nf">
+    <div class="wrap grid">
+      <div class="col-main">
+        <h1 class="h-sub nf__title">Page not found</h1>
+        <p class="nf__text">This address does not exist on our site. The home page has our products, how we work and the inquiry form.</p>
+        <p class="nf__actions">
+          <a class="btn btn--primary" href="/">Go to the home page</a>
+          <a class="nf__link" href={`mailto:sales@nusaoceanic.com`}>sales@nusaoceanic.com</a>
+        </p>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .nf__title { margin-bottom: 1.5rem; }
+  .nf__text { max-width: 52ch; }
+  .nf__actions { margin-top: 2rem; display: flex; flex-wrap: wrap; gap: 1rem 1.5rem; align-items: center; }
+  .nf__link { display: inline-flex; align-items: center; min-height: 2.75rem; }
+</style>

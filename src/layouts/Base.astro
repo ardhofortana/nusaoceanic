@@ -12,8 +12,9 @@ interface Props {
   path?: string;
   home?: boolean;
   overHero?: boolean;
+  noindex?: boolean;
 }
-const { title, description, path = '/', home = true, overHero = false } = Astro.props;
+const { title, description, path = '/', home = true, overHero = false, noindex = false } = Astro.props;
 const canonical = new URL(path, site.url).href;
 const ogImage = new URL('/og.png', site.url).href;
 
@@ -40,7 +41,7 @@ const orgLd = {
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
     <meta name="description" content={description} />
-    <link rel="canonical" href={canonical} />
+    {noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={canonical} />}
     <script is:inline>document.documentElement.classList.add('js');</script>
     <link rel="preload" href={fontUrl} as="font" type="font/woff2" crossorigin />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
