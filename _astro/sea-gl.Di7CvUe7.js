@@ -3919,4 +3919,43 @@ void main() {
   a *= smoothstep(0.0, 0.18, uv.y) * smoothstep(1.0, 0.82, uv.y);
   gl_FragColor = vec4(uColor * a, a);
 }
-`,Po=window.matchMedia(`(prefers-reduced-motion: reduce)`);function Fo(e){let t=e.getBoundingClientRect();return(window.innerHeight/2-(t.top+t.height/2))/window.innerHeight}function Io(e){let t=e.dataset.sea,n=document.createElement(`canvas`);n.className=`sea-canvas`,n.setAttribute(`aria-hidden`,`true`);let r;try{r=new ko({canvas:n,alpha:t===`contours`,antialias:!1,powerPreference:`low-power`})}catch{return null}let i=window.devicePixelRatio||1;r.setPixelRatio(t===`water`?Math.min(i,1)*.75:Math.min(i,2)),r.setClearColor(0,0);let a=new wn({vertexShader:jo,fragmentShader:t===`water`?Mo:No,transparent:t===`contours`,depthTest:!1,uniforms:{uRes:{value:new F(1,1)},uTime:{value:0},uScroll:{value:0},uPointer:{value:new F(-10,-10)},uPointerAmp:{value:0},uColor:{value:new X(`#0b2e4a`)}}}),o=new Rn;o.add(new pn(new Yn(2,2),a));let s=new fr(-1,1,1,-1,0,1);e.prepend(n);let c=Fo(e);return{kind:t,host:e,renderer:r,material:a,scene:o,camera:s,visible:!0,paused:!1,scroll:c,scrollTarget:c,pointer:new F(-10,-10),pointerTarget:new F(-10,-10),amp:0,ampTarget:0,raf:0,last:performance.now(),time:8}}function Lo(e){let t=e.host.clientWidth,n=e.host.clientHeight;e.renderer.setSize(t,n,!1);let r=e.renderer.getDrawingBufferSize(new F);e.material.uniforms.uRes.value.set(r.x,r.y)}function Ro(e){let t=e.material.uniforms;t.uTime.value=e.time,t.uScroll.value=e.scroll,t.uPointer.value.copy(e.pointer),t.uPointerAmp.value=e.amp,e.renderer.render(e.scene,e.camera)}function zo(e){cancelAnimationFrame(e.raf);let t=n=>{let r=Math.min((n-e.last)/1e3,.05);e.last=n;let i=1-.0015**r;e.scroll+=(e.scrollTarget-e.scroll)*i,e.pointer.lerp(e.pointerTarget,i),e.amp+=(e.ampTarget-e.amp)*i,e.ampTarget*=.35**r;let a=e.kind===`water`&&!e.paused;a&&(e.time+=r),Ro(e);let o=Math.abs(e.scrollTarget-e.scroll)>5e-4||e.amp>.002||e.pointer.distanceTo(e.pointerTarget)>.001;e.raf=e.visible&&!document.hidden&&(a||o)?requestAnimationFrame(t):0};e.last=performance.now(),e.raf=requestAnimationFrame(t)}function Bo(e){!e.raf&&!Po.matches&&zo(e)}function Vo(e){let t=Io(e);if(!t)return;if(e.classList.add(`has-sea`),Lo(t),Ro(t),Po.matches){e.querySelector(`[data-sea-pause]`)?.setAttribute(`hidden`,``),new ResizeObserver(()=>{Lo(t),Ro(t)}).observe(e);return}new ResizeObserver(()=>{Lo(t),Ro(t)}).observe(e),new IntersectionObserver(([e])=>{t.visible=e.isIntersecting,t.visible&&Bo(t)}).observe(e),document.addEventListener(`visibilitychange`,()=>{document.hidden||Bo(t)}),window.addEventListener(`scroll`,()=>{t.scrollTarget=Fo(e),t.visible&&Bo(t)},{passive:!0}),e.addEventListener(`pointermove`,n=>{let r=e.getBoundingClientRect();t.pointerTarget.set((n.clientX-r.left)/r.width,1-(n.clientY-r.top)/r.height),t.amp<.05&&t.pointer.copy(t.pointerTarget),t.ampTarget=1,Bo(t)},{passive:!0});let n=e.querySelector(`[data-sea-pause]`);if(n){let e=!1;try{e=localStorage.getItem(`nusa-sea-paused`)===`1`}catch{}let r=e=>{t.paused=e,n.setAttribute(`aria-pressed`,String(e)),n.querySelector(`span:last-child`).textContent=e?`Play background`:`Pause background`;try{localStorage.setItem(`nusa-sea-paused`,e?`1`:`0`)}catch{}Bo(t)};n.hidden=!1,r(e),n.addEventListener(`click`,()=>r(!t.paused))}Bo(t)}export{Vo as mountSea};
+`,Po=`
+uniform vec2 uRes;
+uniform float uTime;
+uniform vec2 uPointer;
+uniform float uPointerAmp;
+varying vec2 vUv;
+${Ao}
+void main() {
+  vec2 uv = vUv;
+  float aspect = uRes.x / uRes.y;
+  float x = uv.x * aspect;
+  float t = uTime;
+  float depth = uv.y;            // 0 = near (bottom), 1 = horizon (top)
+  float near = 1.0 - depth;
+
+  // perspective: distant swells sit closer together
+  float v = pow(depth, 1.7) * 24.0;
+  float amp = mix(0.12, 0.85, near);
+  float disp = sin(x * 2.1 + t * 0.42 + v * 0.9) * 0.35
+             + snoise(vec2(x * 1.05 - t * 0.06, v * 0.21 + t * 0.03)) * 0.65;
+
+  // the pointer lifts the lines a little where it rests
+  vec2 pp = vec2(uPointer.x * aspect, uPointer.y);
+  float bump = exp(-pow(distance(vec2(x, uv.y), pp) * 2.8, 2.0)) * uPointerAmp;
+
+  float w = v + disp * amp + bump * 0.7;
+  float d = abs(fract(w + 0.5) - 0.5);
+  float fw = fwidth(w);
+  float line = 1.0 - smoothstep(fw * 0.5, fw * 1.6, d);
+  float crest = smoothstep(0.15, 0.95, disp);
+  float a = line * (0.07 + 0.13 * crest + 0.08 * bump);
+  a *= smoothstep(1.0, 0.82, depth) * smoothstep(0.0, 0.08, depth);
+
+  vec3 deep = vec3(0.031, 0.145, 0.235);   // #08253c
+  vec3 navy = vec3(0.043, 0.180, 0.290);   // #0b2e4a
+  vec3 col = mix(deep, navy, 0.35 + 0.65 * near);
+  col += vec3(0.56, 0.86, 0.88) * a;
+  gl_FragColor = vec4(col, 1.0);
+}
+`,Fo=[],Io=(()=>{try{return localStorage.getItem(`nusa-sea-paused`)===`1`}catch{return!1}})();function Lo(e){Io=e;try{localStorage.setItem(`nusa-sea-paused`,e?`1`:`0`)}catch{}document.querySelectorAll(`[data-sea-pause]`).forEach(t=>{t.setAttribute(`aria-pressed`,String(e)),t.setAttribute(`aria-label`,e?`Play background animation`:`Pause background animation`),t.title=e?`Play background animation`:`Pause background animation`}),Fo.forEach(t=>{t.paused=e,Wo(t)})}var Ro=window.matchMedia(`(prefers-reduced-motion: reduce)`);function zo(e){let t=e.getBoundingClientRect();return(window.innerHeight/2-(t.top+t.height/2))/window.innerHeight}function Bo(e){let t=e.dataset.sea,n=document.createElement(`canvas`);n.className=`sea-canvas`,n.setAttribute(`aria-hidden`,`true`);let r;try{r=new ko({canvas:n,alpha:t===`contours`,antialias:!1,powerPreference:`low-power`})}catch{return null}let i=window.devicePixelRatio||1;r.setPixelRatio(t===`water`?Math.min(i,1)*.75:Math.min(i,2)),r.setClearColor(0,0);let a=new wn({vertexShader:jo,fragmentShader:t===`water`?Mo:t===`swell`?Po:No,transparent:t===`contours`,depthTest:!1,uniforms:{uRes:{value:new F(1,1)},uTime:{value:0},uScroll:{value:0},uPointer:{value:new F(-10,-10)},uPointerAmp:{value:0},uColor:{value:new X(`#0b2e4a`)}}}),o=new Rn;o.add(new pn(new Yn(2,2),a));let s=new fr(-1,1,1,-1,0,1);e.prepend(n);let c=zo(e);return{kind:t,host:e,renderer:r,material:a,scene:o,camera:s,visible:!0,paused:!1,scroll:c,scrollTarget:c,pointer:new F(-10,-10),pointerTarget:new F(-10,-10),amp:0,ampTarget:0,raf:0,last:performance.now(),time:8}}function Vo(e){let t=e.host.clientWidth,n=e.host.clientHeight;e.renderer.setSize(t,n,!1);let r=e.renderer.getDrawingBufferSize(new F);e.material.uniforms.uRes.value.set(r.x,r.y)}function Ho(e){let t=e.material.uniforms;t.uTime.value=e.time,t.uScroll.value=e.scroll,t.uPointer.value.copy(e.pointer),t.uPointerAmp.value=e.amp,e.renderer.render(e.scene,e.camera)}function Uo(e){cancelAnimationFrame(e.raf);let t=n=>{let r=Math.min((n-e.last)/1e3,.05);e.last=n;let i=1-.0015**r;e.scroll+=(e.scrollTarget-e.scroll)*i,e.pointer.lerp(e.pointerTarget,i),e.amp+=(e.ampTarget-e.amp)*i,e.ampTarget*=.35**r;let a=e.kind!==`contours`&&!e.paused;a&&(e.time+=r),Ho(e);let o=Math.abs(e.scrollTarget-e.scroll)>5e-4||e.amp>.002||e.pointer.distanceTo(e.pointerTarget)>.001;e.raf=e.visible&&!document.hidden&&(a||o)?requestAnimationFrame(t):0};e.last=performance.now(),e.raf=requestAnimationFrame(t)}function Wo(e){!e.raf&&!Ro.matches&&Uo(e)}function Go(e){let t=Bo(e);if(t){if(e.classList.add(`has-sea`),Vo(t),Ho(t),Ro.matches)e.querySelector(`[data-sea-pause]`)?.setAttribute(`hidden`,``),new ResizeObserver(()=>{Vo(t),Ho(t)}).observe(e);else{if(new ResizeObserver(()=>{Vo(t),Ho(t)}).observe(e),new IntersectionObserver(([e])=>{t.visible=e.isIntersecting,t.visible&&Wo(t)}).observe(e),document.addEventListener(`visibilitychange`,()=>{document.hidden||Wo(t)}),window.addEventListener(`scroll`,()=>{t.scrollTarget=zo(e),t.visible&&Wo(t)},{passive:!0}),e.addEventListener(`pointermove`,n=>{let r=e.getBoundingClientRect();t.pointerTarget.set((n.clientX-r.left)/r.width,1-(n.clientY-r.top)/r.height),t.amp<.05&&t.pointer.copy(t.pointerTarget),t.ampTarget=1,Wo(t)},{passive:!0}),t.kind!==`contours`){Fo.push(t),t.paused=Io;let n=e.querySelector(`[data-sea-pause]`);n&&(n.hidden=!1,n.addEventListener(`click`,()=>Lo(!Io))),Lo(Io)}Wo(t)}}}export{Go as mountSea};
