@@ -1,9 +1,11 @@
 ---
 import WaveMark from './WaveMark.astro';
+import { images } from '../data/site';
 
 interface Props { overHero?: boolean; home?: boolean }
 const { overHero = false, home = true } = Astro.props;
 const base = home ? '' : '/';
+const heroTone = images.hero?.tone ?? 'dark';
 const links = [
   { href: `${base}#why`, label: 'Why us' },
   { href: `${base}#products`, label: 'Products' },
@@ -13,7 +15,7 @@ const links = [
   { href: `${base}#faq`, label: 'FAQ' },
 ];
 ---
-<header class="site-header" data-over-hero={overHero ? '' : undefined}>
+<header class="site-header" data-over-hero={overHero ? '' : undefined} data-hero-tone={heroTone}>
   <div class="wrap site-header__bar">
     <a class="brand" href={home ? '#top' : '/'} aria-label="Nusa Oceanic, home">
       <WaveMark size={26} />
@@ -62,6 +64,9 @@ const links = [
     border-bottom-color: transparent;
   }
   :global(.js) .site-header[data-over-hero] :focus-visible { outline-color: var(--white); }
+  /* Bright hero photo: keep the header text dark */
+  :global(.js) .site-header[data-over-hero][data-hero-tone='light'] { color: var(--navy); }
+  :global(.js) .site-header[data-over-hero][data-hero-tone='light'] :focus-visible { outline-color: var(--teal); }
   :global(.js) .site-header[data-floating] {
     position: fixed;
     inset: 0 0 auto 0;

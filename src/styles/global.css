@@ -209,6 +209,10 @@ a:hover { text-decoration-thickness: 2px; }
 .btn--primary:active { background: var(--navy); }
 .btn--primary:disabled { background: var(--muted); opacity: 0.7; text-decoration: none; }
 
+.btn--outline { color: var(--navy); border-color: var(--navy); }
+.btn--outline:hover { background: rgba(11, 46, 74, 0.08); text-decoration: underline; text-underline-offset: 0.2em; }
+.btn--outline:active { background: rgba(11, 46, 74, 0.16); }
+
 .btn--ghost { color: var(--white); border-color: rgba(255, 255, 255, 0.7); }
 .btn--ghost:hover { border-color: var(--white); background: rgba(255, 255, 255, 0.12); text-decoration: underline; text-underline-offset: 0.2em; }
 .btn--ghost:active { background: rgba(255, 255, 255, 0.24); }

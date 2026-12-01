@@ -97,10 +97,26 @@ export const specs = [
 // launch until replaced with a real photo supplied by the owner.
 // To use a real photo: put the file in src/assets/img/, set `file` to its name,
 // write the alt text and caption, and set `placeholder: false`.
-export type Img = { file: string; alt: string; caption: string; placeholder: boolean };
+// tone: 'light' means a bright photo with dark text on top; 'dark' the reverse.
+// focus: which part of the photo stays in view when it is cropped (CSS object-position).
+export type Img = {
+  file: string;
+  alt: string;
+  caption: string;
+  placeholder: boolean;
+  tone?: 'light' | 'dark';
+  focus?: string;
+};
 
 export const images: Record<string, Img | null> = {
-  hero: { file: 'hero-sea.jpg', alt: 'Open sea at early morning', caption: 'Open sea', placeholder: true },
+  hero: {
+    file: 'hero-seafood.jpg',
+    alt: 'Whole fresh fish with prawns, scallops and lemon on a wooden board',
+    caption: '',
+    placeholder: false,
+    tone: 'light',
+    focus: '0% 65%',
+  },
   squid: { file: 'squid.jpg', alt: 'Whole Loligo squid on crushed ice', caption: 'Loligo squid', placeholder: true },
   octopus: { file: 'octopus.jpg', alt: 'Whole cleaned baby octopus on crushed ice', caption: 'Baby octopus', placeholder: true },
   snapper: { file: 'snapper.jpg', alt: 'Whole snapper on crushed ice', caption: 'Snapper', placeholder: true },

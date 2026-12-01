@@ -6,19 +6,30 @@ import { ph } from '../lib/ph';
 
 const sub = `Nusa Oceanic connects US importers and distributors with HACCP-certified processors in Indonesia${confirmTag(site.confirmed.partnersCertified)}, with clear specs and documents ready for US entry.`;
 const img = images.hero!;
+// Bright photo (light tone): dark text on the empty side of the photo.
+// Dark photo: white text over a shade, as in the first version.
+const light = img.tone === 'light';
 ---
-<section class="hero on-dark" id="top" aria-labelledby="hero-title">
-  <Picture
-    class="hero__img"
-    src={getImg(img.file)}
-    alt={img.alt}
-    widths={[640, 960, 1280, 1920, 2560]}
-    sizes="100vw"
-    formats={['avif', 'webp']}
-    loading="eager"
-    fetchpriority="high"
-    decoding="async"
-  />
+<section
+  class:list={['hero', light ? 'hero--light' : 'hero--dark on-dark']}
+  id="top"
+  aria-labelledby="hero-title"
+  style={`--focus: ${img.focus ?? '50% 50%'}`}
+>
+  <div class="hero__media">
+    <Picture
+      class="hero__img"
+      src={getImg(img.file)}
+      alt={img.alt}
+      widths={[640, 960, 1280, 1600, 1920, 2560]}
+      sizes="100vw"
+      formats={['avif', 'webp']}
+      quality={45}
+      loading="eager"
+      fetchpriority="high"
+      decoding="async"
+    />
+  </div>
   <div class="hero__shade" aria-hidden="true"></div>
 
   <div class="wrap hero__inner">
@@ -27,13 +38,15 @@ const img = images.hero!;
       <p class="hero__sub"><Fragment set:html={ph(sub)} /></p>
       <div class="hero__actions">
         <a class="btn btn--primary" href="#contact">Request a quote</a>
-        <a class="btn btn--ghost" href="#products">See our products</a>
+        <a class:list={['btn', light ? 'btn--outline' : 'btn--ghost']} href="#products">See our products</a>
       </div>
     </div>
-    <p class="hero__caption">
-      <span>{img.caption}</span>
-      {img.placeholder && <span class="ai-tag">AI placeholder</span>}
-    </p>
+    {(img.caption || img.placeholder) && (
+      <p class="hero__caption">
+        {img.caption && <span>{img.caption}</span>}
+        {img.placeholder && <span class="ai-tag">AI placeholder</span>}
+      </p>
+    )}
   </div>
 </section>
 
@@ -42,44 +55,34 @@ const img = images.hero!;
     position: relative;
     isolation: isolate;
     display: flex;
-    align-items: flex-end;
     min-height: max(36rem, 100svh);
-    color: var(--white);
-    background: var(--navy);
   }
-  @media (min-width: 64rem) {
-    .hero { min-height: min(max(40rem, 100svh), 68rem); }
-  }
-  .hero :global(.hero__img),
-  .hero :global(.hero__img img) {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    object-position: 50% 40%;
-    z-index: -2;
-  }
-  /* Readability shade: keeps white text above 4.5:1 over the lower photo */
+  .hero__media,
   .hero__shade {
     position: absolute;
     inset: 0;
-    z-index: -1;
-    background:
-      linear-gradient(to top, rgba(11, 46, 74, 0.9) 0%, rgba(11, 46, 74, 0.72) 38%, rgba(11, 46, 74, 0.58) 62%, rgba(11, 46, 74, 0.28) 78%, rgba(11, 46, 74, 0) 90%),
-      /* keeps the transparent nav readable over a bright sky */
-      linear-gradient(to bottom, rgba(11, 46, 74, 0.72) 0%, rgba(11, 46, 74, 0.5) 8rem, rgba(11, 46, 74, 0) 14rem);
+  }
+  .hero__media { z-index: -2; overflow: hidden; }
+  .hero__shade { z-index: -1; }
+  .hero :global(.hero__img),
+  .hero :global(.hero__img img) {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: var(--focus);
   }
 
   .hero__inner {
     display: grid;
     gap: 2rem;
+    width: 100%;
     padding-top: calc(var(--header-h) + 3rem);
     padding-bottom: clamp(2.5rem, 1.5rem + 4vw, 5rem);
   }
   @media (min-width: 64rem) {
-    .hero__inner { grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gap); align-items: end; }
-    .hero__copy { grid-column: 1 / span 9; }
+    .hero { min-height: min(max(40rem, 100svh), 68rem); }
+    .hero__inner { grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gap); }
     .hero__caption { grid-column: 10 / -1; justify-self: end; }
   }
 
@@ -91,9 +94,6 @@ const img = images.hero!;
     max-width: 13ch;
     margin-left: -0.03em;
     text-wrap: balance;
-  }
-  @media (min-width: 64rem) {
-    .hero__title { max-width: 17ch; }
   }
   .hero__sub {
     margin-top: clamp(1.25rem, 1rem + 1vw, 2rem);
@@ -112,6 +112,59 @@ const img = images.hero!;
     align-items: center;
     gap: 0.75rem;
     font-size: var(--fs-small);
-    color: rgba(255, 255, 255, 0.9);
+  }
+
+  /* ---------- Dark photo: white text bottom-left over a shade ---------- */
+  .hero--dark { align-items: flex-end; color: var(--white); background: var(--navy); }
+  .hero--dark .hero__shade {
+    background:
+      linear-gradient(to top, rgba(11, 46, 74, 0.9) 0%, rgba(11, 46, 74, 0.72) 38%, rgba(11, 46, 74, 0.58) 62%, rgba(11, 46, 74, 0.28) 78%, rgba(11, 46, 74, 0) 90%),
+      linear-gradient(to bottom, rgba(11, 46, 74, 0.72) 0%, rgba(11, 46, 74, 0.5) 8rem, rgba(11, 46, 74, 0) 14rem);
+  }
+  @media (min-width: 64rem) {
+    .hero--dark .hero__inner { align-items: end; }
+    .hero--dark .hero__copy { grid-column: 1 / span 9; }
+    .hero--dark .hero__title { max-width: 17ch; }
+  }
+  .hero--dark .hero__caption { color: rgba(255, 255, 255, 0.9); }
+
+  /* ---------- Bright photo: navy text on the empty right side ---------- */
+  .hero--light { color: var(--navy); background: #cee6fa; }
+  .hero--light .hero__sub { color: var(--ink); }
+  .hero--light .hero__caption { color: var(--ink); }
+
+  /* Phones and tablets: text on the photo's sky-blue tone, the plate below it */
+  @media (max-width: 63.99rem) {
+    .hero--light { flex-direction: column; min-height: 0; }
+    .hero--light .hero__media {
+      position: relative;
+      inset: auto;
+      order: 2;
+      z-index: 0;
+      aspect-ratio: 1 / 1;
+      /* lets the photo's own background melt into the text panel above */
+      -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 22%);
+      mask-image: linear-gradient(to bottom, transparent 0%, #000 22%);
+      margin-top: -3rem;
+    }
+    .hero--light .hero__inner { order: 1; padding-bottom: 0; position: relative; z-index: 1; }
+    .hero--light .hero__shade { display: none; }
+  }
+  @media (min-width: 40rem) and (max-width: 63.99rem) {
+    .hero--light .hero__media { aspect-ratio: 16 / 10; }
+  }
+
+  /* Laptops and up: full-bleed photo, copy in the right half */
+  @media (min-width: 64rem) {
+    .hero--light { align-items: center; }
+    .hero--light .hero__copy { grid-column: 7 / -1; }
+    .hero--light .hero__title { font-size: clamp(3rem, 1.2rem + 4vw, 5rem); max-width: 12ch; }
+    /* a soft wash keeps the textured background calm behind the text */
+    .hero--light .hero__shade {
+      background:
+        linear-gradient(to left, rgba(238, 246, 253, 0.8) 0%, rgba(238, 246, 253, 0.6) 38%, rgba(238, 246, 253, 0) 62%),
+        /* the photo's top-left corner is a deeper blue: lighten the nav strip */
+        linear-gradient(to bottom, rgba(238, 246, 253, 0.75) 0, rgba(238, 246, 253, 0.5) 4.5rem, rgba(238, 246, 253, 0) 9rem);
+    }
   }
 </style>

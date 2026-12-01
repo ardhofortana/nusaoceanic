@@ -35,7 +35,9 @@ Anything still in `[square brackets]` shows on the page with a yellow highlight,
 
 ## Photos
 
-All current images are **AI-generated placeholders** (Replicate, `google/nano-banana-pro`). Each carries a visible "AI placeholder" label, and the launch check fails while any remain. None of them show people, boats or facilities.
+The hero photo (`hero-seafood.jpg`) was supplied by the owner (1500 px, upscaled to 2560 px with Real-ESRGAN blended with the original so it stays sharp on Full HD; served as AVIF at quality 45, 149 KB at 1920 px). The other images are **AI-generated placeholders** (Replicate, `google/nano-banana-pro`). Each carries a visible "AI placeholder" label, and the launch check fails while any remain. None of them show people, boats or facilities.
+
+A hero entry also takes `tone` (`light`: dark text on a bright photo; `dark`: white text over a shade) and `focus` (which part of the photo stays in view when cropped).
 
 To replace one with a real photo:
 
