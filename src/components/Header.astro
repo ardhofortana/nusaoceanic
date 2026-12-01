@@ -70,9 +70,11 @@ const links = [
   /* Glass as soon as the page scrolls: the one glass surface on the site.
      It keeps the nav legible over any section while the page shows through. */
   :global(.js) .site-header[data-scrolled] {
-    background-color: rgba(255, 255, 255, 0.72);
-    -webkit-backdrop-filter: blur(16px) saturate(1.6);
-    backdrop-filter: blur(16px) saturate(1.6);
+    /* 55% / 8 px: the lightest glass that keeps navy nav text at or above
+       5:1 over the darkest sections (navy panel, Contact, footer) */
+    background-color: rgba(255, 255, 255, 0.55);
+    -webkit-backdrop-filter: blur(8px) saturate(1.5);
+    backdrop-filter: blur(8px) saturate(1.5);
     border-bottom-color: rgba(30, 42, 51, 0.1);
   }
   @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
