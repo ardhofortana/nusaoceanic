@@ -9,12 +9,13 @@ const img = images.hero!;
 // Bright photo (light tone): dark text on the empty side of the photo.
 // Dark photo: white text over a shade, as in the first version.
 const light = img.tone === 'light';
+const align = img.align ?? 'right';
 ---
 <section
-  class:list={['hero', light ? 'hero--light' : 'hero--dark on-dark']}
+  class:list={['hero', light ? 'hero--light' : 'hero--dark on-dark', `hero--copy-${align}`]}
   id="top"
   aria-labelledby="hero-title"
-  style={`--focus: ${img.focus ?? '50% 50%'}`}
+  style={`--focus: ${img.focus ?? '50% 50%'}; --tint: ${img.tint ?? '#cee6fa'}`}
 >
   <div class="hero__media">
     <Picture
@@ -129,7 +130,7 @@ const light = img.tone === 'light';
   .hero--dark .hero__caption { color: rgba(255, 255, 255, 0.9); }
 
   /* ---------- Bright photo: navy text on the empty right side ---------- */
-  .hero--light { color: var(--navy); background: #cee6fa; }
+  .hero--light { color: var(--navy); background: var(--tint); }
   .hero--light .hero__sub { color: var(--ink); }
   .hero--light .hero__caption { color: var(--ink); }
 
@@ -154,17 +155,23 @@ const light = img.tone === 'light';
     .hero--light .hero__media { aspect-ratio: 16 / 10; }
   }
 
-  /* Laptops and up: full-bleed photo, copy in the right half */
+  /* Laptops and up: full-bleed photo, copy on the photo's empty side */
   @media (min-width: 64rem) {
     .hero--light { align-items: center; }
-    .hero--light .hero__copy { grid-column: 7 / -1; }
+    .hero--light.hero--copy-right .hero__copy { grid-column: 7 / -1; }
+    .hero--light.hero--copy-left .hero__copy { grid-column: 1 / span 6; }
     .hero--light .hero__title { font-size: clamp(3rem, 1.2rem + 4vw, 5rem); max-width: 12ch; }
-    /* a soft wash keeps the textured background calm behind the text */
-    .hero--light .hero__shade {
+    /* a soft wash keeps the textured background calm behind the text,
+       plus a lighter strip under the nav */
+    .hero--light.hero--copy-right .hero__shade {
       background:
         linear-gradient(to left, rgba(238, 246, 253, 0.8) 0%, rgba(238, 246, 253, 0.6) 38%, rgba(238, 246, 253, 0) 62%),
-        /* the photo's top-left corner is a deeper blue: lighten the nav strip */
         linear-gradient(to bottom, rgba(238, 246, 253, 0.75) 0, rgba(238, 246, 253, 0.5) 4.5rem, rgba(238, 246, 253, 0) 9rem);
+    }
+    .hero--light.hero--copy-left .hero__shade {
+      background:
+        linear-gradient(to right, rgba(238, 246, 253, 0.75) 0%, rgba(238, 246, 253, 0.55) 36%, rgba(238, 246, 253, 0) 58%),
+        linear-gradient(to bottom, rgba(238, 246, 253, 0.85) 0, rgba(238, 246, 253, 0.6) 4.5rem, rgba(238, 246, 253, 0) 9rem);
     }
   }
 </style>

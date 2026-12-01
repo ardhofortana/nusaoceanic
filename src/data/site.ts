@@ -106,16 +106,22 @@ export type Img = {
   placeholder: boolean;
   tone?: 'light' | 'dark';
   focus?: string;
+  // hero only: which side of the photo is empty, so the text goes there
+  align?: 'left' | 'right';
+  // hero only: background colour behind the text on phones (sampled from the photo)
+  tint?: string;
 };
 
 export const images: Record<string, Img | null> = {
   hero: {
-    file: 'hero-seafood.jpg',
-    alt: 'Whole fresh fish with prawns, scallops and lemon on a wooden board',
+    file: 'hero-catch.jpg',
+    alt: 'Whole squid, baby octopus and snapper on crushed ice with lemon slices',
     caption: '',
     placeholder: false,
     tone: 'light',
-    focus: '0% 65%',
+    focus: '100% 45%',
+    align: 'left',
+    tint: '#d3ebf9',
   },
   squid: { file: 'squid.jpg', alt: 'Close-up of whole fresh squid with speckled skin', caption: 'Whole squid', placeholder: false },
   octopus: { file: 'octopus.jpg', alt: 'Whole cleaned baby octopus on crushed ice', caption: 'Whole cleaned baby octopus', placeholder: false },
