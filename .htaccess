@@ -46,6 +46,10 @@ AddDefaultCharset utf-8
   <FilesMatch "\.(png|svg|ico|txt|xml)$">
     Header set Cache-Control "public, max-age=86400"
   </FilesMatch>
+  # deploy.txt shows which build is live: never cache it
+  <Files "deploy.txt">
+    Header set Cache-Control "no-cache, must-revalidate"
+  </Files>
 </IfModule>
 
 <IfModule mod_deflate.c>
