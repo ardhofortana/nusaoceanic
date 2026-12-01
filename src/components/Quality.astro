@@ -1,5 +1,5 @@
 ---
-import SectionLabel from './SectionLabel.astro';
+import SectionHead from './SectionHead.astro';
 import Figure from './Figure.astro';
 import { site, confirmTag, images } from '../data/site';
 import { img as getImg } from '../lib/img';
@@ -27,17 +27,10 @@ const checks = [
 ---
 <section class="section section--sand" id="quality" aria-labelledby="quality-title">
   <div class="wrap">
-    <SectionLabel no="04" name="Quality" />
-    <h2 id="quality-title" class="grid q__head">
-      <span class="display col-full">Quality</span>
-      <span class="statement col-main">Documented from catch to container.</span>
-    </h2>
-
-    <div class="grid">
-      <p class="col-main q__intro">
-        Every product we offer to the US comes from a processor that meets US import requirements. You receive the documents below, and we share certificates before you place an order.
-      </p>
-    </div>
+    <SectionHead no="04" name="Quality" id="quality-title" subtitle="Documented from catch to container." class="q__shead" />
+    <p class="q__intro">
+      Every product we offer to the US comes from a processor that meets US import requirements. You receive the documents below, and we share certificates before you place an order.
+    </p>
 
     <table class="docs">
       <caption class="sr-only">Documents you receive</caption>
@@ -56,8 +49,8 @@ const checks = [
     </table>
 
     {facility && (
-      <div class="grid q__photo">
-        <Figure class="col-wide" src={getImg(facility.file)} alt={facility.alt} caption="Partner facility" placeholder={facility.placeholder} sizes="(min-width: 64rem) 75vw, 100vw" />
+      <div class="q__photo">
+        <Figure src={getImg(facility.file)} alt={facility.alt} caption="Partner facility" placeholder={facility.placeholder} sizes="(min-width: 64rem) 75vw, 100vw" />
       </div>
     )}
 
@@ -72,9 +65,9 @@ const checks = [
       </div>
     </div>
 
-    <div class="grid q__checks">
-      <h3 class="col-label h3">Checks before loading</h3>
-      <div class="col-main">
+    <div class="q__checks">
+      <h3 class="h3 q__checks-title">Checks before loading</h3>
+      <div>
         <ol role="list" class="rows">
           {checks.map((c, i) => (
             <li class="row q__check"><span class="q__no" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span><span>{c}</span></li>
@@ -90,7 +83,7 @@ const checks = [
 </section>
 
 <style>
-  .q__head { row-gap: clamp(1.25rem, 0.75rem + 1.5vw, 2.5rem); margin-bottom: clamp(2rem, 1.5rem + 2vw, 3.5rem); }
+  .q__shead { margin-bottom: clamp(1.5rem, 1rem + 1.5vw, 2.5rem); }
   .q__intro { max-width: 58ch; margin-bottom: clamp(2.5rem, 1.5rem + 3vw, 4.5rem); }
 
   .docs { width: 100%; border-collapse: collapse; border-top: 1px solid var(--navy); }
@@ -114,11 +107,12 @@ const checks = [
   .q__rule p { max-width: 48ch; }
   @media (min-width: 48rem) and (max-width: 63.99rem) { .q__rules { grid-template-columns: 1fr 1fr; } }
   @media (min-width: 64rem) {
-    .q__rule:first-child { grid-column: 4 / span 4; }
-    .q__rule:last-child { grid-column: 9 / -1; }
+    .q__rule:first-child { grid-column: 1 / span 5; }
+    .q__rule:last-child { grid-column: 7 / span 5; }
   }
 
-  .q__checks { margin-top: clamp(3.5rem, 2rem + 5vw, 7rem); row-gap: 1.25rem; }
+  .q__checks { margin-top: clamp(3.5rem, 2rem + 5vw, 7rem); max-width: 62ch; }
+  .q__checks-title { margin-bottom: 1.25rem; }
   .q__check { display: grid; grid-template-columns: 3rem minmax(0, 1fr); padding-block: 1.125rem; }
   .q__no { font-size: var(--fs-small); font-weight: 600; color: var(--navy); font-variant-numeric: tabular-nums; padding-top: 0.15rem; }
   .q__inspect { margin-top: 1.5rem; color: var(--muted); }

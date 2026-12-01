@@ -123,9 +123,7 @@ export const images: Record<string, Img | null> = {
     align: 'left',
     tint: '#d3ebf9',
   },
-  squid: { file: 'squid.jpg', alt: 'Close-up of whole fresh squid with speckled skin', caption: 'Whole squid', placeholder: false },
-  octopus: { file: 'octopus.jpg', alt: 'Whole cleaned baby octopus on crushed ice', caption: 'Whole cleaned baby octopus', placeholder: false },
-  snapper: { file: 'snapper.jpg', alt: 'Three whole snapper on a white background', caption: 'Whole snapper', placeholder: false },
+  // Product photos are set per product in src/data/products.ts.
   water: { file: 'water.jpg', alt: '', caption: 'Background image', placeholder: true },
 
   // Slots below stay hidden until the owner supplies a real photo.

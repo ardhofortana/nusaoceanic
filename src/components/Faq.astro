@@ -1,5 +1,5 @@
 ---
-import SectionLabel from './SectionLabel.astro';
+import SectionHead from './SectionHead.astro';
 import { site, confirmTag } from '../data/site';
 import { ph } from '../lib/ph';
 
@@ -32,11 +32,8 @@ const faqs = [
 ];
 ---
 <section class="section" id="faq" aria-labelledby="faq-title">
-  <div class="wrap grid faq">
-    <div class="faq__side">
-      <SectionLabel no="06" name="FAQ" />
-      <h2 id="faq-title" class="display faq__title"><abbr title="Frequently asked questions">FAQ</abbr></h2>
-    </div>
+  <div class="wrap faq">
+    <SectionHead no="06" name="FAQ" id="faq-title" />
     <div class="faq__list rows">
       {faqs.map((f) => (
         <details class="faq__item">
@@ -52,12 +49,7 @@ const faqs = [
 </section>
 
 <style>
-  .faq { row-gap: 2.5rem; }
-  .faq__title abbr { text-decoration: none; }
-  @media (min-width: 64rem) {
-    .faq__side { grid-column: 1 / span 4; position: sticky; top: calc(var(--header-h) + 2rem); align-self: start; }
-    .faq__list { grid-column: 5 / -1; }
-  }
+  .faq__list { max-width: 56rem; }
 
   .faq__item { border-bottom: 1px solid var(--rule); }
   .faq__q {

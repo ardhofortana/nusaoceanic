@@ -1,14 +1,12 @@
 ---
-import SectionLabel from './SectionLabel.astro';
-import Figure from './Figure.astro';
+import { Picture } from 'astro:assets';
+import SectionHead from './SectionHead.astro';
 import { img as getImg } from '../lib/img';
-import { site, specs, images, confirmTag } from '../data/site';
+import { site, specs, confirmTag } from '../data/site';
+import { products } from '../data/products';
 import { ph } from '../lib/ph';
 
 const c = site.confirmed;
-const squid = images.squid!;
-const octopus = images.octopus!;
-const snapper = images.snapper!;
 const crab = `Pasteurized blue swimming crab meat (<i>Portunus pelagicus</i>): jumbo lump, lump, backfin, special and claw, in 1 lb containers.${confirmTag(c.crabMeatOnSite, 'keep on site')}`;
 const tuna = `Canned tuna (${site.tunaSpecies}): solid, chunk or flakes in oil, water or brine; private label available${confirmTag(c.tunaPrivateLabel)}.${confirmTag(c.cannedTunaOnSite, 'keep on site')}`;
 const cols = [
@@ -21,32 +19,44 @@ const cols = [
 ---
 <section class="section" id="products" aria-labelledby="products-title">
   <div class="wrap">
-    <SectionLabel no="02" name="Products" />
-    <h2 id="products-title" class="grid products__head">
-      <span class="display col-full">Products</span>
-      <span class="statement col-main products__statement">Frozen seafood from Indonesian waters, packed to your specification.</span>
-    </h2>
+    <SectionHead
+      no="02"
+      name="Products"
+      id="products-title"
+      subtitle="Frozen seafood from Indonesian waters, packed to your specification."
+    />
 
-    <!-- Squid leads: it has the widest range of forms and is the main second-source product. -->
-    <article class="grid prod prod--lead" aria-labelledby="p-squid">
-      <Figure class="prod__fig" src={getImg(squid.file)} alt={squid.alt} caption={squid.caption} placeholder={squid.placeholder} widths={[480, 800, 1200, 1600, 2000]} sizes="(min-width: 64rem) 58vw, 100vw" />
-      <div class="prod__text">
-        <h3 id="p-squid" class="h-sub prod__name">Loligo squid</h3>
-        <p>Wild-caught Indonesian squid with firm, white flesh. Available whole or cleaned, IQF or block frozen. A dependable second source for buyers who currently import from China or Thailand.</p>
+    <!-- Product cards: peers in one row, swipe or use the arrows when there are more than fit -->
+    <div class="carousel" data-carousel>
+      <div class="carousel__bar" data-carousel-controls hidden>
+        <button class="carousel__btn" type="button" data-dir="-1" aria-label="Previous products">
+          <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /></svg>
+        </button>
+        <button class="carousel__btn" type="button" data-dir="1" aria-label="Next products">
+          <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /></svg>
+        </button>
       </div>
-    </article>
-
-    <div class="grid prod-pair">
-      <article class="prod prod--a" aria-labelledby="p-octopus">
-        <Figure src={getImg(octopus.file)} alt={octopus.alt} caption={octopus.caption} placeholder={octopus.placeholder} sizes="(min-width: 64rem) 40vw, (min-width: 48rem) 50vw, 100vw" />
-        <h3 id="p-octopus" class="h3 prod__name-sm">Baby octopus</h3>
-        <p>Whole cleaned baby octopus, beak and eyes removed, IQF. Uniform sizing for foodservice and retail packs.</p>
-      </article>
-      <article class="prod prod--b" aria-labelledby="p-snapper">
-        <Figure src={getImg(snapper.file)} alt={snapper.alt} caption={snapper.caption} placeholder={snapper.placeholder} sizes="(min-width: 64rem) 45vw, (min-width: 48rem) 50vw, 100vw" />
-        <h3 id="p-snapper" class="h3 prod__name-sm">Snapper</h3>
-        <p>Wild-caught Indonesian snapper, whole or as skin-on fillets. Line- and trap-caught only, so it meets US import rules on fishing gear.</p>
-      </article>
+      <ul class="carousel__track" role="list" tabindex="0" aria-label="Products" data-carousel-track>
+        {products.map((p) => (
+          <li class="pcard">
+            <div class="pcard__media">
+              <Picture
+                src={getImg(p.image.file)}
+                alt={p.image.alt}
+                widths={[480, 800, 1200]}
+                sizes="(min-width: 64rem) 30vw, (min-width: 40rem) 46vw, 82vw"
+                formats={['avif', 'webp']}
+                quality={55}
+                loading="lazy"
+                decoding="async"
+              />
+              {p.image.placeholder && <span class="ai-tag pcard__tag" data-placeholder="ai">AI placeholder</span>}
+            </div>
+            <h3 class="pcard__name">{p.name}</h3>
+            <p class="pcard__text">{p.text}</p>
+          </li>
+        ))}
+      </ul>
     </div>
 
     <div class="specs">
@@ -73,42 +83,86 @@ const cols = [
       <p class="specs__note measure">All specifications can be adjusted: size grades, glaze, packing, labeling and private label. Ask us for a full spec sheet.</p>
     </div>
 
-    <div class="grid more">
-      <h3 class="col-label h3 more__title">Also available through our partner network</h3>
-      <div class="col-main">
-        <ul role="list" class="rows">
-          <li class="row"><Fragment set:html={ph(crab)} /></li>
-          <li class="row"><Fragment set:html={ph(tuna)} /></li>
-        </ul>
-        <p class="more__range">The products above are our core range, not a full list. Our partners also handle other fish, cephalopods and crustaceans from Indonesian waters. Tell us the species and specification you need, and we will check availability.</p>
-      </div>
+    <div class="more">
+      <h3 class="h3 more__title">Also available through our partner network</h3>
+      <ul role="list" class="rows more__list">
+        <li class="row"><Fragment set:html={ph(crab)} /></li>
+        <li class="row"><Fragment set:html={ph(tuna)} /></li>
+      </ul>
+      <p class="more__range">The products above are our core range, not a full list. Our partners also handle other fish, cephalopods and crustaceans from Indonesian waters. Tell us the species and specification you need, and we will check availability.</p>
     </div>
   </div>
 </section>
 
 <style>
-  .products__head { row-gap: clamp(1.25rem, 0.75rem + 1.5vw, 2.5rem); margin-bottom: clamp(3rem, 2rem + 4vw, 6rem); }
-  .products__statement { max-width: 30ch; }
+  /* Carousel: 1 card plus a peek on phones, 2 on tablets, 3 on laptops and up */
+  .carousel { position: relative; }
+  .carousel__bar {
+    display: flex;
+    justify-content: flex-end;
+    gap: 0.5rem;
+    margin-bottom: 1.25rem;
+  }
+  .carousel__bar[hidden] { display: none; }
+  .carousel__btn {
+    display: inline-grid;
+    place-items: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    padding: 0;
+    border: 1px solid var(--navy);
+    border-radius: var(--radius);
+    background: var(--white);
+    color: var(--navy);
+    transition: background-color 0.15s ease, color 0.15s ease;
+  }
+  .carousel__btn:hover { background: var(--navy); color: var(--white); }
+  .carousel__btn:active { background: var(--ink); color: var(--white); }
+  .carousel__btn:disabled { border-color: var(--rule); color: var(--muted); background: var(--white); opacity: 0.6; }
 
-  .prod p { max-width: 46ch; }
-  .prod--lead { row-gap: 1.5rem; align-items: end; }
-  .prod__name { margin-bottom: 1rem; }
-  .prod__name-sm { margin: 1.5rem 0 0.75rem; }
+  .carousel__track {
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: 82%;
+    gap: var(--gap);
+    margin: 0;
+    padding: 0 0 0.25rem;
+    list-style: none;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    overscroll-behavior-x: contain;
+    scrollbar-width: none;
+  }
+  .carousel__track::-webkit-scrollbar { display: none; }
+  .carousel__track:focus-visible { outline-offset: 6px; }
+  @media (min-width: 40rem) {
+    .carousel__track { grid-auto-columns: calc((100% - var(--gap)) / 2); }
+  }
   @media (min-width: 64rem) {
-    .prod--lead :global(.prod__fig) { grid-column: 1 / span 7; }
-    .prod--lead .prod__text { grid-column: 9 / -1; padding-bottom: 2.5rem; }
+    .carousel__track { grid-auto-columns: calc((100% - 2 * var(--gap)) / 3); }
   }
 
-  .prod-pair { margin-top: clamp(4rem, 2.5rem + 5vw, 8rem); row-gap: 3.5rem; }
-  @media (min-width: 48rem) and (max-width: 63.99rem) {
-    .prod-pair { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .pcard { scroll-snap-align: start; min-width: 0; }
+  .pcard__media {
+    position: relative;
+    aspect-ratio: 3 / 2;
+    overflow: hidden;
+    background: var(--white);
+    border: 1px solid var(--rule);
   }
-  @media (min-width: 64rem) {
-    .prod--a { grid-column: 2 / span 4; }
-    .prod--b { grid-column: 7 / -1; margin-top: clamp(6rem, 3rem + 6vw, 11rem); }
+  .pcard__media :global(img) { display: block; width: 100%; height: 100%; object-fit: cover; }
+  .pcard__tag { position: absolute; right: 0.75rem; bottom: 0.75rem; }
+  .pcard__name {
+    margin: 1.25rem 0 0.5rem;
+    font-size: var(--fs-h3);
+    font-weight: 500;
+    line-height: 1.2;
+    letter-spacing: -0.025em;
+    color: var(--navy);
   }
+  .pcard__text { max-width: 46ch; }
 
-  .specs { margin-top: clamp(4.5rem, 3rem + 6vw, 9rem); }
+  .specs { margin-top: clamp(4.5rem, 3rem + 6vw, 8rem); }
   .specs__title { color: var(--navy); margin-bottom: 1.5rem; }
   .table-scroll {
     overflow-x: auto;
@@ -142,7 +196,7 @@ const cols = [
   @media (min-width: 66rem) { .table-hint { display: none; } }
   .specs__note { margin-top: 1.5rem; }
 
-  .more { margin-top: clamp(4rem, 2.5rem + 5vw, 7.5rem); row-gap: 1.5rem; }
-  .more__title { font-size: var(--fs-body); font-weight: 600; letter-spacing: 0; max-width: 20ch; }
-  .more__range { margin-top: 1.75rem; max-width: 62ch; }
+  .more { margin-top: clamp(4rem, 2.5rem + 5vw, 7rem); max-width: 62ch; }
+  .more__title { margin-bottom: 1.25rem; }
+  .more__range { margin-top: 1.75rem; }
 </style>

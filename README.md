@@ -19,6 +19,7 @@ npm run check:launch   # pre-launch gate, run after build
 | What | File |
 |---|---|
 | Every value the owner fills or confirms (all `[brackets]`) | `src/data/site.ts` |
+| Product cards (carousel) | `src/data/products.ts` |
 | Spec table rows | `src/data/site.ts` (`specs`) |
 | Images and captions | `src/data/site.ts` (`images`), files in `src/assets/img/` |
 | Sections, one component each | `src/components/` |
@@ -28,6 +29,10 @@ npm run check:launch   # pre-launch gate, run after build
 | Share image and icons | `public/` (rebuild with `node scripts/make-share-assets.mjs`) |
 
 Each section is its own component, so `/products`, `/how-we-work`, `/quality`, `/about` and `/contact` can later become separate pages by placing the same component in a new file under `src/pages/`.
+
+## Adding a product
+
+Put the photo in `src/assets/img/` (3:2 landscape works best, at least 1200 px wide) and add an entry to `src/data/products.ts` with its name, text and image. The carousel shows three cards on laptops, two on tablets and one with a peek of the next on phones; the arrow buttons appear by themselves once the cards no longer fit. Add the product's row to `specs` in `src/data/site.ts` and its checkbox in `src/components/Contact.astro` if buyers should be able to pick it in the form.
 
 ## Placeholders
 

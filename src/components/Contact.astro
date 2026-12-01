@@ -1,6 +1,6 @@
 ---
 import { Picture } from 'astro:assets';
-import SectionLabel from './SectionLabel.astro';
+import SectionHead from './SectionHead.astro';
 import { img as getImg } from '../lib/img';
 import { site, waLink, mailingAddress, images } from '../data/site';
 import { ph } from '../lib/ph';
@@ -32,8 +32,7 @@ const founderMailOk = !site.founderEmail.includes('[');
 
   <div class="wrap grid contact__inner">
     <div class="contact__info">
-      <p class="label contact__label" aria-hidden="true"><span class="label__no">07</span><span>Contact</span></p>
-      <h2 id="contact-title" class="h-sub contact__title">Tell us what you are looking for.</h2>
+      <SectionHead no="07" name="Contact" id="contact-title" subtitle="Tell us what you are looking for." dark class="contact__shead" />
       <p class="contact__intro"><Fragment set:html={ph(intro)} /></p>
 
       <dl class="details">
@@ -169,9 +168,7 @@ const founderMailOk = !site.founderEmail.includes('[');
     .contact__info { grid-column: 1 / span 5; position: sticky; top: calc(var(--header-h) + 2rem); }
     .panel { grid-column: 7 / -1; }
   }
-  .contact__label, .contact__label .label__no { color: var(--muted-on-navy); }
-  .contact__label .label__no { color: var(--white); }
-  .contact__title { color: var(--white); max-width: 12ch; margin-bottom: 1.5rem; }
+  .contact__info :global(.contact__shead) { margin-bottom: 1.5rem; }
   .contact__intro { max-width: 48ch; }
 
   .details { margin-top: 2.5rem; border-top: 1px solid var(--rule-on-navy); }

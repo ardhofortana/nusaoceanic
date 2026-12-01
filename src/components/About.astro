@@ -1,5 +1,5 @@
 ---
-import SectionLabel from './SectionLabel.astro';
+import SectionHead from './SectionHead.astro';
 import Figure from './Figure.astro';
 import { site, images } from '../data/site';
 import { img as getImg } from '../lib/img';
@@ -8,11 +8,10 @@ import { ph } from '../lib/ph';
 const founderPhoto = images.founder;
 ---
 <section class="section" id="about" aria-labelledby="about-title">
-  <div class="wrap grid about">
-    <div class="col-label"><SectionLabel no="05" name="About" /></div>
-    <div class="col-main">
-      <h2 id="about-title" class="h-sub about__title">A sourcing partner on the ground in Indonesia.</h2>
-      <p class="statement about__lead">
+  <div class="wrap about">
+    <SectionHead no="05" name="About" id="about-title" subtitle="A sourcing partner on the ground in Indonesia." class="about__shead" />
+    <div>
+      <p class="about__lead">
         <Fragment set:html={ph(`Nusa Oceanic is an Indonesian seafood sourcing agent based in ${site.city}, Indonesia. We help importers and distributors find reliable processors, get clear specifications and keep orders on track until they are delivered.`)} />
       </p>
       <p class="about__p">We are on the ground in Indonesia and deal with established processors directly, so your questions get quick, straight answers.</p>
@@ -34,8 +33,8 @@ const founderPhoto = images.founder;
     </div>
   </div>
 
-  <div class="wrap grid">
-    <div class:list={['col-main founder', { 'founder--photo': founderPhoto }]}>
+  <div class="wrap">
+    <div class:list={['founder', { 'founder--photo': founderPhoto }]}>
       {founderPhoto && (
         <Figure class="founder__photo" src={getImg(founderPhoto.file)} alt={founderPhoto.alt} caption={founderPhoto.caption} placeholder={founderPhoto.placeholder} widths={[320, 640]} sizes="12rem" />
       )}
@@ -47,9 +46,9 @@ const founderPhoto = images.founder;
 </section>
 
 <style>
-  .about__title { margin-bottom: clamp(1.5rem, 1rem + 2vw, 2.75rem); max-width: 14ch; }
-  .about__lead { max-width: 34ch; }
-  .about__p { margin-top: 1.5rem; max-width: 56ch; }
+  .about :global(.about__shead) { margin-bottom: clamp(1.5rem, 1rem + 1.5vw, 2.5rem); }
+  .about__lead { max-width: 52ch; font-size: clamp(1.125rem, 1rem + 0.5vw, 1.375rem); line-height: 1.55; }
+  .about__p { margin-top: 1.25rem; max-width: 60ch; }
 
   .about__blocks { margin-top: clamp(3.5rem, 2rem + 5vw, 7rem); row-gap: 2.5rem; }
   .about__block { border-top: 1px solid var(--rule); padding-top: 1.5rem; }
@@ -57,11 +56,11 @@ const founderPhoto = images.founder;
   .about__block p { max-width: 52ch; }
   @media (min-width: 48rem) and (max-width: 63.99rem) { .about__blocks { grid-template-columns: 1fr 1fr; } }
   @media (min-width: 64rem) {
-    .about__block--a { grid-column: 4 / span 5; }
-    .about__block--b { grid-column: 9 / -1; }
+    .about__block--a { grid-column: 1 / span 6; }
+    .about__block--b { grid-column: 7 / span 6; }
   }
 
-  .founder { margin-top: clamp(3rem, 2rem + 3vw, 5rem); padding-top: 1.5rem; border-top: 1px solid var(--rule); }
+  .founder { margin-top: clamp(3rem, 2rem + 3vw, 5rem); padding-top: 1.5rem; border-top: 1px solid var(--rule); max-width: 62ch; }
   .founder__label { font-size: var(--fs-small); font-weight: 600; color: var(--muted); margin-bottom: 0.75rem; }
   .founder__name { font-size: var(--fs-h3); font-weight: 500; letter-spacing: -0.02em; color: var(--navy); }
   .founder__bio { margin-top: 0.5rem; max-width: 56ch; }

@@ -1,5 +1,5 @@
 ---
-import SectionLabel from './SectionLabel.astro';
+import SectionHead from './SectionHead.astro';
 import { site, confirmTag } from '../data/site';
 import { ph } from '../lib/ph';
 
@@ -25,11 +25,7 @@ const steps = [
 ---
 <section class="section" id="how" aria-labelledby="how-title">
   <div class="wrap">
-    <SectionLabel no="03" name="How we work" />
-    <h2 id="how-title" class="grid how__head">
-      <span class="display col-full">How we work</span>
-      <span class="statement col-main">Five steps to a delivered container.</span>
-    </h2>
+    <SectionHead no="03" name="How we work" id="how-title" subtitle="Five steps to a delivered container." />
 
     <ol role="list" class="steps">
       {steps.map((s, i) => (
@@ -53,7 +49,6 @@ const steps = [
 </section>
 
 <style>
-  .how__head { row-gap: clamp(1.25rem, 0.75rem + 1.5vw, 2.5rem); margin-bottom: clamp(3rem, 2rem + 4vw, 6rem); }
 
   /* Vertical list: phones, tablets and small laptops */
   .steps { counter-reset: step; }

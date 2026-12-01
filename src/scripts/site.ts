@@ -149,6 +149,37 @@ function initForm() {
   }
 }
 
+/* Product carousel: arrow buttons appear only when the cards overflow */
+function initCarousels() {
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+  document.querySelectorAll<HTMLElement>('[data-carousel]').forEach((root) => {
+    const track = root.querySelector<HTMLElement>('[data-carousel-track]');
+    const bar = root.querySelector<HTMLElement>('[data-carousel-controls]');
+    if (!track || !bar) return;
+    const [prev, next] = [...bar.querySelectorAll<HTMLButtonElement>('button')];
+
+    const update = () => {
+      const overflow = track.scrollWidth > track.clientWidth + 2;
+      bar.hidden = !overflow;
+      prev.disabled = track.scrollLeft <= 2;
+      next.disabled = track.scrollLeft + track.clientWidth >= track.scrollWidth - 2;
+    };
+    const step = () => {
+      const card = track.querySelector<HTMLElement>('li');
+      const gap = parseFloat(getComputedStyle(track).columnGap) || 0;
+      return card ? card.getBoundingClientRect().width + gap : track.clientWidth;
+    };
+    bar.addEventListener('click', (e) => {
+      const btn = (e.target as HTMLElement).closest('button');
+      if (!btn) return;
+      track.scrollBy({ left: step() * Number(btn.dataset.dir), behavior: reduce.matches ? 'auto' : 'smooth' });
+    });
+    track.addEventListener('scroll', update, { passive: true });
+    new ResizeObserver(update).observe(track);
+    update();
+  });
+}
+
 /* Load Cloudflare Turnstile only when the form comes near the screen */
 function initTurnstile() {
   const widget = document.querySelector('.cf-turnstile');
@@ -171,4 +202,5 @@ function initTurnstile() {
 initHeader();
 initMenu();
 initForm();
+initCarousels();
 initTurnstile();
