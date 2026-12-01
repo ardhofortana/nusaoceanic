@@ -3,6 +3,9 @@
 //  water     Contact section: a night-sea surface with slow, soft light.
 //            Moves on its own, so it has a pause button and stops when the
 //            section is off screen or the tab is hidden.
+//  swell     "Who you contract with" panel: fine swell lines, denser toward
+//            the horizon, drifting slowly like a sea drawn in line. Moves on
+//            its own, so it shares the pause button with the water.
 //  contours  "Why Indonesia" band: faint depth contours, like a sea chart.
 //            Moves only with scroll and the pointer, so it never loops.
 //
@@ -19,7 +22,7 @@ import {
   WebGLRenderer,
 } from 'three';
 
-type Kind = 'water' | 'contours';
+type Kind = 'water' | 'contours' | 'swell';
 
 const NOISE = /* glsl */ `
 // 2D simplex noise: Ashima Arts / Stefan Gustavson (MIT)
@@ -119,6 +122,62 @@ void main() {
 }
 `;
 
+const SWELL = /* glsl */ `
+uniform vec2 uRes;
+uniform float uTime;
+uniform vec2 uPointer;
+uniform float uPointerAmp;
+varying vec2 vUv;
+${NOISE}
+void main() {
+  vec2 uv = vUv;
+  float aspect = uRes.x / uRes.y;
+  float x = uv.x * aspect;
+  float t = uTime;
+  float depth = uv.y;            // 0 = near (bottom), 1 = horizon (top)
+  float near = 1.0 - depth;
+
+  // perspective: distant swells sit closer together
+  float v = pow(depth, 1.7) * 24.0;
+  float amp = mix(0.12, 0.85, near);
+  float disp = sin(x * 2.1 + t * 0.42 + v * 0.9) * 0.35
+             + snoise(vec2(x * 1.05 - t * 0.06, v * 0.21 + t * 0.03)) * 0.65;
+
+  // the pointer lifts the lines a little where it rests
+  vec2 pp = vec2(uPointer.x * aspect, uPointer.y);
+  float bump = exp(-pow(distance(vec2(x, uv.y), pp) * 2.8, 2.0)) * uPointerAmp;
+
+  float w = v + disp * amp + bump * 0.7;
+  float d = abs(fract(w + 0.5) - 0.5);
+  float fw = fwidth(w);
+  float line = 1.0 - smoothstep(fw * 0.5, fw * 1.6, d);
+  float crest = smoothstep(0.15, 0.95, disp);
+  float a = line * (0.07 + 0.13 * crest + 0.08 * bump);
+  a *= smoothstep(1.0, 0.82, depth) * smoothstep(0.0, 0.08, depth);
+
+  vec3 deep = vec3(0.031, 0.145, 0.235);   // #08253c
+  vec3 navy = vec3(0.043, 0.180, 0.290);   // #0b2e4a
+  vec3 col = mix(deep, navy, 0.35 + 0.65 * near);
+  col += vec3(0.56, 0.86, 0.88) * a;
+  gl_FragColor = vec4(col, 1.0);
+}
+`;
+
+// One pause state for every self-moving background, remembered per visitor
+const moving: Instance[] = [];
+let globalPaused = (() => { try { return localStorage.getItem('nusa-sea-paused') === '1'; } catch { return false; } })();
+
+function setPaused(paused: boolean) {
+  globalPaused = paused;
+  try { localStorage.setItem('nusa-sea-paused', paused ? '1' : '0'); } catch { /* storage blocked */ }
+  document.querySelectorAll<HTMLButtonElement>('[data-sea-pause]').forEach((b) => {
+    b.setAttribute('aria-pressed', String(paused));
+    b.setAttribute('aria-label', paused ? 'Play background animation' : 'Pause background animation');
+    b.title = paused ? 'Play background animation' : 'Pause background animation';
+  });
+  moving.forEach((i) => { i.paused = paused; wake(i); });
+}
+
 type Instance = {
   kind: Kind;
   host: HTMLElement;
@@ -163,7 +222,7 @@ function create(host: HTMLElement): Instance | null {
 
   const material = new ShaderMaterial({
     vertexShader: VERT,
-    fragmentShader: kind === 'water' ? WATER : CONTOURS,
+    fragmentShader: kind === 'water' ? WATER : kind === 'swell' ? SWELL : CONTOURS,
     transparent: kind === 'contours',
     depthTest: false,
     uniforms: {
@@ -218,7 +277,7 @@ function loop(i: Instance) {
     i.pointer.lerp(i.pointerTarget, k);
     i.amp += (i.ampTarget - i.amp) * k;
     i.ampTarget *= Math.pow(0.35, dt); // pointer influence fades when it stops
-    const animates = i.kind === 'water' && !i.paused;
+    const animates = i.kind !== 'contours' && !i.paused;
     if (animates) i.time += dt;
     draw(i);
     const settling =
@@ -258,21 +317,17 @@ export function mountSea(host: HTMLElement) {
     wake(i);
   }, { passive: true });
 
-  // Pause control for the self-moving water (R-39: motion over 5 s can be paused)
-  const btn = host.querySelector<HTMLButtonElement>('[data-sea-pause]');
-  if (btn) {
-    let stored = false;
-    try { stored = localStorage.getItem('nusa-sea-paused') === '1'; } catch { /* storage blocked */ }
-    const set = (paused: boolean) => {
-      i.paused = paused;
-      btn.setAttribute('aria-pressed', String(paused));
-      btn.querySelector('span:last-child')!.textContent = paused ? 'Play background' : 'Pause background';
-      try { localStorage.setItem('nusa-sea-paused', paused ? '1' : '0'); } catch { /* storage blocked */ }
-      wake(i);
-    };
-    btn.hidden = false;
-    set(stored);
-    btn.addEventListener('click', () => set(!i.paused));
+  // Self-moving backgrounds get a pause button (R-39: motion over 5 s can be
+  // paused); every button controls all of them at once.
+  if (i.kind !== 'contours') {
+    moving.push(i);
+    i.paused = globalPaused;
+    const btn = host.querySelector<HTMLButtonElement>('[data-sea-pause]');
+    if (btn) {
+      btn.hidden = false;
+      btn.addEventListener('click', () => setPaused(!globalPaused));
+    }
+    setPaused(globalPaused);
   }
   wake(i);
 }

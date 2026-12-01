@@ -1,19 +1,21 @@
 ---
-// One heading pattern for every section: index label, large title, optional
-// subtitle. Everything sits on the left edge of the content column.
+// One heading pattern for every section: an eyebrow with a short fact the
+// title does not say, the section title (H2), an optional subtitle.
+// Everything sits on the left edge of the content column.
+import { ph } from '../lib/ph';
+
 interface Props {
-  no: string;
-  name: string;
+  eyebrow?: string;
+  title: string;
   id: string;
-  title?: string;
   subtitle?: string;
   dark?: boolean;
   class?: string;
 }
-const { no, name, id, title = name, subtitle, dark = false, class: cls } = Astro.props;
+const { eyebrow, title, id, subtitle, dark = false, class: cls } = Astro.props;
 ---
 <div class:list={['shead', { 'shead--dark': dark }, cls]}>
-  <p class="label shead__label" aria-hidden="true" data-reveal><span class="label__no">{no}</span><span>{name}</span></p>
+  {eyebrow && <p class="label shead__label" data-reveal><Fragment set:html={ph(eyebrow)} /></p>}
   <h2 id={id} class="shead__h">
     <span class="shead__line" data-reveal-line><span class="display shead__title">{title}</span></span>
     {subtitle && <span class="statement shead__sub" data-reveal style="--i: 2">{subtitle}</span>}
@@ -22,10 +24,9 @@ const { no, name, id, title = name, subtitle, dark = false, class: cls } = Astro
 
 <style>
   .shead { margin-bottom: clamp(2.5rem, 1.5rem + 3.5vw, 5rem); }
-  .shead__h { display: grid; justify-items: start; gap: clamp(1rem, 0.6rem + 1.2vw, 1.75rem); }
-  .shead__sub { max-width: 30ch; }
+  .shead__h { display: grid; justify-items: start; gap: clamp(0.875rem, 0.5rem + 1vw, 1.5rem); }
+  .shead__sub { max-width: 32ch; }
   .shead--dark .shead__title,
   .shead--dark .shead__sub { color: var(--white); }
   .shead--dark .shead__label { color: var(--muted-on-navy); }
-  .shead--dark .shead__label :global(.label__no) { color: var(--white); }
 </style>

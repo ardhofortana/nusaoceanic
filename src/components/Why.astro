@@ -20,14 +20,13 @@ const reasons = [
 ---
 <section class="section" id="why" aria-labelledby="why-title">
   <div class="wrap">
-    <SectionHead no="01" name="Why us" id="why-title" />
+    <SectionHead eyebrow="For US importers and distributors" title="Why us" id="why-title" />
   </div>
 
   <div class="wrap">
     <ol role="list" class="rows why__rows">
       {reasons.map((r, i) => (
         <li class="row why__row" data-reveal style={`--i: ${i}`}>
-          <span class="why__no" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
           <h3 class="h3">{r.title}</h3>
           <p class="why__text"><Fragment set:html={ph(r.text)} /></p>
         </li>
@@ -47,13 +46,12 @@ const reasons = [
 
 <style>
   .why__row { display: grid; gap: 0.75rem; }
-  .why__no { font-size: var(--fs-small); font-weight: 500; color: var(--muted); font-variant-numeric: tabular-nums; }
   .why__text { max-width: 52ch; }
   @media (min-width: 48rem) {
-    .why__row { grid-template-columns: 4rem minmax(0, 1fr) minmax(0, 1.4fr); column-gap: var(--gap); align-items: baseline; padding-block: 2.25rem; }
+    .why__row { grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); column-gap: var(--gap); align-items: baseline; padding-block: 2.25rem; }
   }
   @media (min-width: 64rem) {
-    .why__row { grid-template-columns: 5rem minmax(0, 5fr) minmax(0, 7fr); }
+    .why__row { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); }
   }
 
   .why__indonesia {

@@ -230,12 +230,11 @@ function initReveal() {
   queue();
 }
 
-/* Hero: the photo settles in on load, then drifts slower than the page */
+/* Hero: the photo drifts slower than the page (its entrance is CSS, in Hero.astro) */
 function initHeroMotion() {
   const hero = document.querySelector<HTMLElement>('.hero');
   const media = hero?.querySelector<HTMLElement>('.hero__media');
   if (!hero || !media || !motionOK()) return;
-  requestAnimationFrame(() => requestAnimationFrame(() => hero.classList.add('is-settled')));
   const wide = window.matchMedia('(min-width: 64rem)');
   let ticking = false;
   const update = () => {

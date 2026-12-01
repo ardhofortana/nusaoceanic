@@ -27,7 +27,7 @@ const checks = [
 ---
 <section class="section section--sand" id="quality" aria-labelledby="quality-title">
   <div class="wrap">
-    <SectionHead no="04" name="Quality" id="quality-title" subtitle="Documented from catch to container." class="q__shead" />
+    <SectionHead eyebrow="Documents and checks before loading" title="Quality" id="quality-title" subtitle="Documented from catch to container." class="q__shead" />
     <p class="q__intro" data-reveal>
       Every product we offer to the US comes from a processor that meets US import requirements. You receive the documents below, and we share certificates before you place an order.
     </p>
@@ -69,8 +69,8 @@ const checks = [
       <h3 class="h3 q__checks-title">Checks before loading</h3>
       <div>
         <ol role="list" class="rows">
-          {checks.map((c, i) => (
-            <li class="row q__check"><span class="q__no" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span><span>{c}</span></li>
+          {checks.map((c) => (
+            <li class="row q__check">{c}</li>
           ))}
         </ol>
         {packing && (
@@ -113,8 +113,7 @@ const checks = [
 
   .q__checks { margin-top: clamp(3.5rem, 2rem + 5vw, 7rem); max-width: 62ch; }
   .q__checks-title { margin-bottom: 1.25rem; }
-  .q__check { display: grid; grid-template-columns: 3rem minmax(0, 1fr); padding-block: 1.125rem; }
-  .q__no { font-size: var(--fs-small); font-weight: 600; color: var(--navy); font-variant-numeric: tabular-nums; padding-top: 0.15rem; }
+  .q__check { padding-block: 1.125rem; }
   .q__inspect { margin-top: 1.5rem; color: var(--muted); }
   .q__photo { margin-top: clamp(3rem, 2rem + 4vw, 6rem); }
   :global(.q__packing) { margin-top: 2rem; }

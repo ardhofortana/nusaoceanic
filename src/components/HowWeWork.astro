@@ -1,5 +1,6 @@
 ---
 import SectionHead from './SectionHead.astro';
+import SeaPause from './SeaPause.astro';
 import { site, confirmTag } from '../data/site';
 import { ph } from '../lib/ph';
 
@@ -25,7 +26,7 @@ const steps = [
 ---
 <section class="section" id="how" aria-labelledby="how-title">
   <div class="wrap">
-    <SectionHead no="03" name="How we work" id="how-title" subtitle="Five steps to a delivered container." />
+    <SectionHead eyebrow="Quote, samples, contract and shipment" title="How we work" id="how-title" subtitle="Five steps to a delivered container." />
 
     <ol role="list" class="steps">
       {steps.map((s, i) => (
@@ -39,11 +40,12 @@ const steps = [
       ))}
     </ol>
 
-    <div class="contract on-dark" data-reveal>
+    <div class="contract on-dark" data-reveal data-sea="swell">
       <h3 class="h-sub contract__title">Who you contract with</h3>
       <p class="contract__text">
         Nusa Oceanic is your sourcing agent. Our partner exporter is the seller on the contract and the invoice, and the goods ship under their name. Our fee is paid by the exporter, so there is no separate charge to you.
       </p>
+      <SeaPause />
     </div>
   </div>
 </section>
@@ -113,13 +115,17 @@ const steps = [
 
   .contract {
     margin-top: clamp(4rem, 2.5rem + 5vw, 8rem);
-    background: var(--navy);
+    overflow: hidden;
+    /* still navy until (or instead of) the WebGL swell */
+    background: linear-gradient(to bottom, #08253c, var(--navy));
     color: var(--white);
     padding: clamp(2rem, 1rem + 4vw, 4.5rem);
     display: grid;
     gap: 1.5rem;
   }
   .contract__title { color: var(--white); max-width: 12ch; }
+  /* room for the pause button under the text on narrow screens */
+  @media (max-width: 63.99rem) { .contract { padding-bottom: 4.75rem; } }
   .contract__text { font-size: var(--fs-statement); line-height: 1.35; letter-spacing: -0.02em; max-width: 34ch; }
   @media (min-width: 64rem) {
     .contract { grid-template-columns: 5fr 7fr; gap: var(--gap); align-items: start; }
