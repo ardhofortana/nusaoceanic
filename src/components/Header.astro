@@ -49,26 +49,34 @@ const links = [
     position: sticky;
     top: 0;
     z-index: 50;
-    background: var(--white);
     color: var(--navy);
-    border-bottom: 1px solid var(--rule);
-    transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+    background-color: rgba(255, 255, 255, 0);
+    border-bottom: 1px solid transparent;
+    transition:
+      background-color 0.4s var(--ease-out),
+      border-color 0.4s var(--ease-out),
+      color 0.4s var(--ease-out),
+      backdrop-filter 0.4s var(--ease-out),
+      -webkit-backdrop-filter 0.4s var(--ease-out);
   }
-  /* Over the hero photo (only with JS, which tracks the scroll position) */
-  :global(.js) .site-header[data-over-hero] {
-    position: fixed;
-    inset: 0 0 auto 0;
-    background: transparent;
-    color: var(--white);
-    border-bottom-color: transparent;
+  /* Without JS the header is simply solid */
+  :global(html:not(.js)) .site-header { background-color: var(--white); border-bottom-color: var(--rule); }
+  /* Home page: the header floats over the hero photo */
+  :global(.js) .site-header[data-over-hero] { position: fixed; inset: 0 0 auto 0; }
+  /* Over a dark hero photo, before any scroll: white text */
+  :global(.js) .site-header[data-over-hero][data-hero-tone='dark']:not([data-scrolled]) { color: var(--white); }
+  :global(.js) .site-header[data-over-hero][data-hero-tone='dark']:not([data-scrolled]) :focus-visible { outline-color: var(--white); }
+
+  /* Glass as soon as the page scrolls: the one glass surface on the site.
+     It keeps the nav legible over any section while the page shows through. */
+  :global(.js) .site-header[data-scrolled] {
+    background-color: rgba(255, 255, 255, 0.72);
+    -webkit-backdrop-filter: blur(16px) saturate(1.6);
+    backdrop-filter: blur(16px) saturate(1.6);
+    border-bottom-color: rgba(30, 42, 51, 0.1);
   }
-  :global(.js) .site-header[data-over-hero] :focus-visible { outline-color: var(--white); }
-  /* Bright hero photo: keep the header text dark */
-  :global(.js) .site-header[data-over-hero][data-hero-tone='light'] { color: var(--navy); }
-  :global(.js) .site-header[data-over-hero][data-hero-tone='light'] :focus-visible { outline-color: var(--teal); }
-  :global(.js) .site-header[data-floating] {
-    position: fixed;
-    inset: 0 0 auto 0;
+  @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+    :global(.js) .site-header[data-scrolled] { background-color: rgba(255, 255, 255, 0.96); }
   }
 
   .site-header__bar {
@@ -81,7 +89,7 @@ const links = [
 
   /* Logo colours: the logo's own navy and teal on light, white and bright teal on dark */
   .site-header { --logo-text: #022249; --logo-wave: #019fa2; }
-  :global(.js) .site-header[data-over-hero]:not([data-hero-tone='light']),
+  :global(.js) .site-header[data-over-hero][data-hero-tone='dark']:not([data-scrolled]),
   :global(.menu-open) .site-header { --logo-text: #ffffff; --logo-wave: #00bbb2; }
 
   .brand {
@@ -164,6 +172,6 @@ const links = [
   }
   .sheet__link:hover { text-decoration: underline; text-underline-offset: 0.2em; }
   .sheet__cta { margin-top: 2rem; width: 100%; }
-  :global(.menu-open) .site-header { background: var(--navy) !important; color: var(--white) !important; border-bottom-color: var(--rule-on-navy) !important; }
+  :global(.menu-open) .site-header { background-color: var(--navy) !important; color: var(--white) !important; border-bottom-color: var(--rule-on-navy) !important; -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
   :global(html.menu-open) { overflow: hidden; }
 </style>

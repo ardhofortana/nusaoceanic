@@ -3,24 +3,19 @@
 
 const SALES_EMAIL = 'sales@nusaoceanic.com';
 
-/* Header: transparent over the hero photo, solid once the hero is passed */
+/* Header: clear at the very top, frosted glass as soon as the page scrolls */
 function initHeader() {
   const header = document.querySelector<HTMLElement>('.site-header');
-  const hero = document.getElementById('top');
-  if (!header || !hero || !header.hasAttribute('data-over-hero')) return;
-  const io = new IntersectionObserver(
-    ([entry]) => {
-      if (entry.isIntersecting) {
-        header.setAttribute('data-over-hero', '');
-        header.removeAttribute('data-floating');
-      } else {
-        header.removeAttribute('data-over-hero');
-        header.setAttribute('data-floating', '');
-      }
-    },
-    { rootMargin: `-${header.offsetHeight}px 0px 0px 0px` },
-  );
-  io.observe(hero);
+  if (!header) return;
+  let queued = false;
+  const update = () => {
+    queued = false;
+    header.toggleAttribute('data-scrolled', window.scrollY > 8);
+  };
+  window.addEventListener('scroll', () => {
+    if (!queued) { queued = true; requestAnimationFrame(update); }
+  }, { passive: true });
+  update();
 }
 
 /* Mobile menu: labelled button, Escape closes, focus returns to the button */
