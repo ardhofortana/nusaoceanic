@@ -2,8 +2,11 @@
 // To add a product: put its photo in src/assets/img/ and add an entry here.
 // `placeholder: true` marks an AI-generated stand-in photo (shows a label
 // and blocks launch until replaced).
+import { site, confirmTag } from './site';
+
 export type Product = {
   name: string;
+  // may contain [placeholders]; they are highlighted on the page
   text: string;
   image: { file: string; alt: string; placeholder: boolean };
 };
@@ -23,5 +26,10 @@ export const products: Product[] = [
     name: 'Snapper',
     text: 'Wild-caught Indonesian snapper, whole or as skin-on fillets. Line- and trap-caught only, so it meets US import rules on fishing gear.',
     image: { file: 'snapper.jpg', alt: 'Three whole snapper on a white background', placeholder: false },
+  },
+  {
+    name: 'Canned tuna',
+    text: `${site.tunaSpecies[0].toUpperCase()}${site.tunaSpecies.slice(1)}: solid, chunk or flakes in oil, water or brine. Private label available${confirmTag(site.confirmed.tunaPrivateLabel)}.`,
+    image: { file: 'canned-tuna.jpg', alt: 'Open can of tuna chunks in water', placeholder: false },
   },
 ];

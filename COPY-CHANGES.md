@@ -12,6 +12,8 @@ The site uses the brief's copy word for word, except for the changes below. Each
 | 6 | How we work, headline | "From first email to delivered container, in five steps." | "Five steps to a delivered container." | "From X to Y" appeared five times across the site. Kept once, in the Quality headline ("Documented from catch to container"). |
 | 7 | About, first paragraph | "…keep orders on track from quote to delivery." | "…keep orders on track until they are delivered." | Same as 6. |
 | 8 | FAQ, "Are you the manufacturer?" | "…we manage the relationship for you from quote to delivery." | "…we manage the relationship for you until the goods are delivered." | Same as 6. |
+| 10 | Products subtitle | "Frozen seafood from Indonesian waters, packed to your specification." | "Frozen and canned seafood from Indonesian waters, packed to your specification." | Canned tuna joined the product cards (owner confirmed a supplier, 1 Dec 2026), so "frozen" alone was no longer accurate. |
+| 11 | Canned tuna | One line under "Also available through our partner network" | Its own product card with the same facts: species, forms, packing media, private label | Same copy, new place. The supplier is not named anywhere on the site (brief rule 3). |
 | 9 | Products, crab meat and canned tuna | Internal owner notes in brackets | `[confirm: keep on site]` | Internal notes stay out of a public repo and site; the marker still blocks launch until the owner decides. |
 
 ## Added interface text

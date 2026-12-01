@@ -28,7 +28,7 @@ export const site = {
     quoteTerms: false, // FOB Indonesia or CFR to your US port
     tunaDolphinSafeIssuer: false, // "Partner cannery" issues dolphin-safe documentation
     crabMeatOnSite: false, // keep pasteurized crab meat on the site
-    cannedTunaOnSite: false, // keep canned tuna on the site
+    cannedTunaOnSite: true, // owner confirmed a canned tuna supplier (1 Dec 2026)
     tunaPrivateLabel: false,
   },
 
@@ -89,6 +89,14 @@ export const specs = [
     sizes: '[whole: 300–500 g, 500–1,000 g, 1–2 kg; fillets: 4–6, 6–8, 8–10 oz]',
     packing: '[e.g. IQF, individually vacuum-packed fillets, 10 lb cartons]',
     catchMethod: 'Bottom longline or traps [confirm]',
+  },
+  {
+    product: 'Canned tuna',
+    species: '<i>Katsuwonus pelamis</i> (skipjack) or <i>Thunnus albacares</i> (yellowfin) [confirm species]',
+    forms: 'Solid, chunk or flakes; in oil, water or brine',
+    sizes: '[can sizes, e.g. 185 g, 1.88 kg]',
+    packing: '[e.g. 48 cans per carton]; private label available [confirm]',
+    catchMethod: '[confirm]; dolphin-safe documentation with every shipment',
   },
 ];
 

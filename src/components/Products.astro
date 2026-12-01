@@ -8,7 +8,6 @@ import { ph } from '../lib/ph';
 
 const c = site.confirmed;
 const crab = `Pasteurized blue swimming crab meat (<i>Portunus pelagicus</i>): jumbo lump, lump, backfin, special and claw, in 1 lb containers.${confirmTag(c.crabMeatOnSite, 'keep on site')}`;
-const tuna = `Canned tuna (${site.tunaSpecies}): solid, chunk or flakes in oil, water or brine; private label available${confirmTag(c.tunaPrivateLabel)}.${confirmTag(c.cannedTunaOnSite, 'keep on site')}`;
 const cols = [
   ['species', 'Species'],
   ['forms', 'Forms'],
@@ -23,7 +22,7 @@ const cols = [
       no="02"
       name="Products"
       id="products-title"
-      subtitle="Frozen seafood from Indonesian waters, packed to your specification."
+      subtitle="Frozen and canned seafood from Indonesian waters, packed to your specification."
     />
 
     <!-- Product cards: peers in one row, swipe or use the arrows when there are more than fit -->
@@ -53,7 +52,7 @@ const cols = [
               {p.image.placeholder && <span class="ai-tag pcard__tag" data-placeholder="ai">AI placeholder</span>}
             </div>
             <h3 class="pcard__name">{p.name}</h3>
-            <p class="pcard__text">{p.text}</p>
+            <p class="pcard__text"><Fragment set:html={ph(p.text)} /></p>
           </li>
         ))}
       </ul>
@@ -87,7 +86,6 @@ const cols = [
       <h3 class="h3 more__title">Also available through our partner network</h3>
       <ul role="list" class="rows more__list">
         <li class="row"><Fragment set:html={ph(crab)} /></li>
-        <li class="row"><Fragment set:html={ph(tuna)} /></li>
       </ul>
       <p class="more__range">The products above are our core range, not a full list. Our partners also handle other fish, cephalopods and crustaceans from Indonesian waters. Tell us the species and specification you need, and we will check availability.</p>
     </div>
@@ -140,6 +138,8 @@ const cols = [
   }
   @media (min-width: 64rem) {
     .carousel__track { grid-auto-columns: calc((100% - 2 * var(--gap)) / 3); }
+    /* four or more products: show a slice of the next card so it is clear there is more */
+    .carousel__track:has(> li:nth-child(4)) { grid-auto-columns: calc((100% - 3 * var(--gap)) / 3.2); }
   }
 
   .pcard { scroll-snap-align: start; min-width: 0; }
