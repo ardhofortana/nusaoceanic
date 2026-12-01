@@ -1,5 +1,5 @@
 ---
-import WaveMark from './WaveMark.astro';
+import Logo from './Logo.astro';
 import { images } from '../data/site';
 
 interface Props { overHero?: boolean; home?: boolean }
@@ -18,8 +18,7 @@ const links = [
 <header class="site-header" data-over-hero={overHero ? '' : undefined} data-hero-tone={heroTone}>
   <div class="wrap site-header__bar">
     <a class="brand" href={home ? '#top' : '/'} aria-label="Nusa Oceanic, home">
-      <WaveMark size={26} />
-      <span class="brand__name">Nusa Oceanic</span>
+      <Logo class="brand__logo" />
     </a>
 
     <nav class="nav" aria-label="Main">
@@ -80,18 +79,23 @@ const links = [
     min-height: var(--header-h);
   }
 
+  /* Logo colours: the logo's own navy and teal on light, white and bright teal on dark */
+  .site-header { --logo-text: #022249; --logo-wave: #019fa2; }
+  :global(.js) .site-header[data-over-hero]:not([data-hero-tone='light']),
+  :global(.menu-open) .site-header { --logo-text: #ffffff; --logo-wave: #00bbb2; }
+
   .brand {
     display: inline-flex;
     align-items: center;
-    gap: 0.625rem;
+    min-height: 2.75rem;
     color: inherit;
     text-decoration: none;
-    font-weight: 600;
-    font-size: 1.1875rem;
-    letter-spacing: -0.02em;
-    min-height: 2.75rem;
+    transition: opacity 0.15s ease;
   }
-  .brand:hover .brand__name { text-decoration: underline; text-underline-offset: 0.2em; }
+  .brand :global(.brand__logo) { height: 1.875rem; }
+  @media (max-width: 47.99rem) { .brand :global(.brand__logo) { height: 1.5rem; } }
+  .brand:hover { opacity: 0.75; }
+  .brand:active { opacity: 0.6; }
 
   .nav { display: none; align-items: center; gap: 2rem; }
   .nav__list { display: flex; gap: 1.75rem; }

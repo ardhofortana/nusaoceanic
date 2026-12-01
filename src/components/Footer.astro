@@ -1,5 +1,5 @@
 ---
-import WaveMark from './WaveMark.astro';
+import Logo from './Logo.astro';
 import { site, waLink } from '../data/site';
 import { ph } from '../lib/ph';
 
@@ -11,8 +11,8 @@ const wa = waLink();
   <div class="wrap">
     <div class="footer__top">
       <p class="footer__brand">
-        <WaveMark size={40} />
-        <span>Nusa Oceanic</span>
+        <Logo class="footer__logo" />
+        <span class="sr-only">Nusa Oceanic</span>
       </p>
       <a class="footer__top-link" href={home ? '#top' : '/'}>{home ? 'Back to top' : 'Home'}</a>
     </div>
@@ -61,15 +61,9 @@ const wa = waLink();
     padding-bottom: clamp(2.5rem, 1.5rem + 3vw, 4.5rem);
     border-bottom: 1px solid var(--rule-on-navy);
   }
-  .footer__brand {
-    display: flex;
-    align-items: center;
-    gap: 1rem;
-    font-size: var(--fs-sub);
-    font-weight: 500;
-    letter-spacing: -0.045em;
-    line-height: 1;
-  }
+  .footer { --logo-text: #ffffff; --logo-wave: #00bbb2; }
+  .footer__brand { display: flex; align-items: center; }
+  .footer__brand :global(.footer__logo) { height: clamp(2.25rem, 1.6rem + 2.4vw, 3.75rem); }
   .footer__top-link {
     display: inline-flex;
     align-items: center;

@@ -18,15 +18,16 @@ for (const [name, size] of [['favicon-32.png', 32], ['apple-touch-icon.png', 180
 const font = fs
   .readFileSync(path.join(root, 'node_modules/@fontsource-variable/albert-sans/files/albert-sans-latin-wght-normal.woff2'))
   .toString('base64');
+const logoWhite = fs.readFileSync(path.join(pub, 'logo-white.svg'), 'utf8').replace('<svg ', '<svg width="760" ');
+const logoNavy = fs.readFileSync(path.join(pub, 'logo.svg'), 'utf8').replace('<svg ', '<svg width="1200" ');
 const html = `<!doctype html><html><head><meta charset="utf-8"><style>
 @font-face{font-family:A;src:url(data:font/woff2;base64,${font}) format('woff2');font-weight:100 900}
 html,body{margin:0;width:1200px;height:630px;background:#0B2E4A;color:#fff;font-family:A}
-.b{position:absolute;left:88px;bottom:96px;display:flex;align-items:center;gap:36px}
-.n{font-size:112px;font-weight:500;letter-spacing:-0.05em;line-height:1}
+.b{position:absolute;left:88px;bottom:110px}
 .t{position:absolute;left:88px;top:88px;font-size:30px;color:#B9C8D4;letter-spacing:-0.01em}
 </style></head><body>
 <div class="t">Indonesian seafood sourcing agent</div>
-<div class="b"><svg width="120" height="120" viewBox="0 0 32 32"><circle cx="16" cy="16" r="14" fill="none" stroke="#fff" stroke-width="1.6"/><path d="M2.6 18.5c3.35 0 3.35-3 6.7-3s3.35 3 6.7 3 3.35-3 6.7-3 3.35 3 6.7 3" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/></svg><span class="n">Nusa Oceanic</span></div>
+<div class="b">${logoWhite}</div>
 </body></html>`;
 
 const { chromium } = require('playwright');
@@ -35,5 +36,9 @@ const page = await browser.newPage({ viewport: { width: 1200, height: 630 } });
 await page.setContent(html);
 await page.evaluate(() => document.fonts.ready);
 await page.screenshot({ path: path.join(pub, 'og.png') });
+// Raster logo for search engines (structured data), transparent background
+await page.setViewportSize({ width: 1200, height: 200 });
+await page.setContent(`<html><body style="margin:0;background:transparent">${logoNavy}</body></html>`);
+await page.locator('svg').screenshot({ path: path.join(pub, 'logo.png'), omitBackground: true });
 await browser.close();
 console.log('share assets written to public/');
