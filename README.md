@@ -35,7 +35,7 @@ Anything still in `[square brackets]` shows on the page with a yellow highlight,
 
 ## Photos
 
-The hero photo (`hero-seafood.jpg`) was supplied by the owner (1500 px, upscaled to 2560 px with Real-ESRGAN blended with the original so it stays sharp on Full HD; served as AVIF at quality 45, 149 KB at 1920 px). The other images are **AI-generated placeholders** (Replicate, `google/nano-banana-pro`). Each carries a visible "AI placeholder" label, and the launch check fails while any remain. None of them show people, boats or facilities.
+The hero photo (`hero-seafood.jpg`) was supplied by the owner (1500 px, upscaled to 2560 px with Real-ESRGAN blended with the original so it stays sharp on Full HD; served as AVIF at quality 45, 149 KB at 1920 px). The squid, octopus and snapper photos were also supplied by the owner (2000 px; the snapper is trimmed to a 3:2 frame, served as AVIF/WebP at quality 55, about 40–60 KB at 1200 px). The remaining image, the Contact background (`water.jpg`), is an **AI-generated placeholder** (Replicate, `google/nano-banana-pro`). Each carries a visible "AI placeholder" label, and the launch check fails while any remain. None of them show people, boats or facilities.
 
 A hero entry also takes `tone` (`light`: dark text on a bright photo; `dark`: white text over a shade) and `focus` (which part of the photo stays in view when cropped).
 

@@ -14,7 +14,7 @@ interface Props {
 const { src, alt, caption, placeholder = false, widths = [480, 800, 1200, 1600], sizes = '100vw', class: cls } = Astro.props;
 ---
 <figure class:list={['figure', cls]} data-placeholder={placeholder ? 'ai' : undefined}>
-  <Picture src={src} alt={alt} widths={widths} sizes={sizes} formats={['avif', 'webp']} loading="lazy" decoding="async" />
+  <Picture src={src} alt={alt} widths={widths} sizes={sizes} formats={['avif', 'webp']} quality={55} loading="lazy" decoding="async" />
   {(caption || placeholder) && (
     <figcaption class="figure__meta">
       <span>{caption}</span>
