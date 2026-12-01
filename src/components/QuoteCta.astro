@@ -6,8 +6,8 @@ const text = `Tell us the product, size and volume you need. We reply within ${s
 ---
 <aside class="quote section--sand" aria-label="Request a quote">
   <div class="wrap grid quote__inner">
-    <p class="statement col-main quote__text"><Fragment set:html={ph(text)} /></p>
-    <div class="quote__action">
+    <p class="statement col-main quote__text" data-reveal><Fragment set:html={ph(text)} /></p>
+    <div class="quote__action" data-reveal style="--i: 1">
       <a class="btn btn--primary" href="#contact">Request a quote</a>
     </div>
   </div>

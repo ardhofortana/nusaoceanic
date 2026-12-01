@@ -24,7 +24,8 @@ npm run check:launch   # pre-launch gate, run after build
 | Images and captions | `src/data/site.ts` (`images`), files in `src/assets/img/` |
 | Sections, one component each | `src/components/` |
 | Colors, type scale, spacing | `src/styles/global.css` |
-| Header, mobile menu, form behaviour | `src/scripts/site.ts` |
+| Header, mobile menu, form, carousel, scroll reveals | `src/scripts/site.ts` |
+| WebGL backgrounds (Three.js shaders) | `src/scripts/sea-gl.ts`; a section opts in with `data-sea="water"` or `data-sea="contours"` |
 | Privacy notice | `src/pages/privacy.astro` |
 | Share image and icons | `public/` (rebuild with `node scripts/make-share-assets.mjs`) |
 
@@ -40,7 +41,7 @@ Anything still in `[square brackets]` shows on the page with a yellow highlight,
 
 ## Photos
 
-The hero photo (`hero-catch.jpg`: squid, baby octopus and snapper on ice) was supplied by the owner (1500 px, upscaled to 2560 px with Real-ESRGAN blended with the original so it stays sharp on Full HD; served as AVIF at quality 45, 149 KB at 1920 px). The squid, octopus and snapper photos were also supplied by the owner (2000 px; the snapper is trimmed to a 3:2 frame, served as AVIF/WebP at quality 55, about 40–60 KB at 1200 px). The remaining image, the Contact background (`water.jpg`), is an **AI-generated placeholder** (Replicate, `google/nano-banana-pro`). Each carries a visible "AI placeholder" label, and the launch check fails while any remain. None of them show people, boats or facilities.
+The hero photo (`hero-catch.jpg`: squid, baby octopus and snapper on ice) was supplied by the owner (1500 px, upscaled to 2560 px with Real-ESRGAN blended with the original so it stays sharp on Full HD; served as AVIF at quality 45, 149 KB at 1920 px). The squid, octopus and snapper photos were also supplied by the owner (2000 px; the snapper is trimmed to a 3:2 frame, served as AVIF/WebP at quality 55, about 40–60 KB at 1200 px). The Contact background is no longer a photo: it is a WebGL shader (see DESIGN.md, Motion), so the site has no AI-generated images left. If an AI stand-in is ever added again, mark it `placeholder: true`: it then shows a visible "AI placeholder" label and the launch check fails until a real photo replaces it.
 
 A hero entry also takes `tone` (`light`: dark text on a bright photo; `dark`: white text over a shade), `focus` (which part of the photo stays in view when cropped), `align` (the photo's empty side, where the text goes) and `tint` (background behind the text on phones, sampled from the photo).
 

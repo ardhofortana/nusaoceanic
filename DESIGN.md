@@ -1,10 +1,10 @@
 # Design direction
 
-Reading this as: a B2B credibility site for US seafood buyers, in an editorial large-type style with a spec-sheet structure. Dial: ENERGY 2 / RHYTHM 2 / MOTION 1.
+Reading this as: a B2B credibility site for US seafood buyers, in an editorial large-type style with a spec-sheet structure. Dial: ENERGY 2 / RHYTHM 2 / MOTION 2.
 
 - **ENERGY 2:** large, tight headings and a full-bleed photo hero say hello clearly; the palette and body stay calm, as the brief asks ("clean, calm, trustworthy, not flashy").
 - **RHYTHM 2:** a consistent left index column and ruled rows, with deliberate breaks: sand bands, the navy "Who you contract with" panel, the photo-backed Contact section.
-- **MOTION 1:** hover and focus states, the FAQ icon, the header turning solid. No scroll animation, nothing that loops.
+- **MOTION 2** (raised from 1 at the owner's request, 1 Dec 2026: "smooth, minimalist, elegant"): one reveal style, scroll-linked depth, two quiet WebGL backgrounds, small feedback on controls. Details below.
 
 ## Reference
 
@@ -26,3 +26,17 @@ The owner liked the hero, typography and spacing of the Nordå Framer template (
 | Logo: the owner's wordmark (navy text, teal wave through the O), traced to SVG | Supplied by the owner on 1 Dec 2026, replacing the interim wave mark. One inline SVG: text in the logo's navy `#022249` and wave `#019FA2` on light backgrounds, white text and the brighter wave `#00BBB2` on navy (footer, open mobile menu). Favicon is the O-and-wave on navy. The site's UI teal stays `#127C8C`, because white text on the logo teal would fail contrast on buttons. |
 | Radius 4px on buttons, inputs and the form panel; 0 on images and sections | One small radius for controls only, so photos and bands keep straight edges. |
 | No shadows, glass or glow | Nothing on the page needs elevation; ruled lines and color bands do the separating. |
+
+## Motion
+
+Every movement has a job, one style per job, and none of it is needed to read or use the page.
+
+| Motion | Purpose |
+|---|---|
+| Section titles rise from behind their baseline; labels, subtitles, rows and cards fade up 20 px, once, in sequence | Paces the long page and signals each new section. One style everywhere, so it reads as a rhythm, not effects. |
+| Hero photo settles from 106% on load and drifts slower than the page on laptops | Gives the opening a little depth without hiding or delaying any text (LCP unaffected). |
+| "Why Indonesia" band: faint depth contours (Three.js shader) that shift only as the page scrolls and bend slightly toward the pointer | The sea-chart motif ties "Indonesian waters" to the sourcing story. It never moves on its own. |
+| Contact section: a night-sea surface (Three.js shader) with slow soft light and a ripple under the pointer | Calm backdrop for the one action that matters; replaces the last AI placeholder photo. Text stays at or above 6:1 contrast over its brightest light. It moves on its own, so it has a Pause/Play button (remembered per visitor) and stops when off screen or in a hidden tab. |
+| Nav underline grows on hover; buttons press to 97%; product photos ease to 104.5% on hover; FAQ answers open and close smoothly | Feedback that a control responded. |
+
+Rules: everything is off with `prefers-reduced-motion` (both shaders draw one still frame, the pause button hides, all content is visible at once). Three.js (116 KB gzip) loads only when a WebGL section comes within 600 px of the screen; without WebGL the CSS backgrounds stay. If the motion script fails, a timer shows all content after 3 s.

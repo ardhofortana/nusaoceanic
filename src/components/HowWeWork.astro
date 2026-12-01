@@ -29,7 +29,7 @@ const steps = [
 
     <ol role="list" class="steps">
       {steps.map((s, i) => (
-        <li class="step">
+        <li class="step" data-reveal style={`--i: ${i}`}>
           <span class="step__no" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
           <div class="step__body">
             <h3 class="step__title">{s.title}</h3>
@@ -39,7 +39,7 @@ const steps = [
       ))}
     </ol>
 
-    <div class="contract on-dark">
+    <div class="contract on-dark" data-reveal>
       <h3 class="h-sub contract__title">Who you contract with</h3>
       <p class="contract__text">
         Nusa Oceanic is your sourcing agent. Our partner exporter is the seller on the contract and the invoice, and the goods ship under their name. Our fee is paid by the exporter, so there is no separate charge to you.

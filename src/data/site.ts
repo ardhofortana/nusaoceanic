@@ -132,7 +132,6 @@ export const images: Record<string, Img | null> = {
     tint: '#d3ebf9',
   },
   // Product photos are set per product in src/data/products.ts.
-  water: { file: 'water.jpg', alt: '', caption: 'Background image', placeholder: true },
 
   // Slots below stay hidden until the owner supplies a real photo.
   packing: null, // shown next to "Checks before loading"

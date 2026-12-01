@@ -35,8 +35,8 @@ const faqs = [
   <div class="wrap faq">
     <SectionHead no="06" name="FAQ" id="faq-title" />
     <div class="faq__list rows">
-      {faqs.map((f) => (
-        <details class="faq__item">
+      {faqs.map((f, i) => (
+        <details class="faq__item" data-reveal style={`--i: ${Math.min(i, 5)}`}>
           <summary class="faq__q">
             <span>{f.q}</span>
             <span class="faq__icon" aria-hidden="true"></span>
@@ -90,5 +90,6 @@ const faqs = [
   .faq__icon::after { transform: rotate(90deg); }
   .faq__item[open] .faq__icon::after { transform: rotate(0deg); }
 
-  .faq__a { padding: 0 3rem 1.75rem 0; max-width: 62ch; }
+  .faq__a { padding: 0 3rem 1.75rem 0; max-width: 62ch; overflow: hidden; }
+  .faq__q span:first-child { transition: color 0.2s ease; }
 </style>

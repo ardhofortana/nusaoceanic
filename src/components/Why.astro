@@ -26,7 +26,7 @@ const reasons = [
   <div class="wrap">
     <ol role="list" class="rows why__rows">
       {reasons.map((r, i) => (
-        <li class="row why__row">
+        <li class="row why__row" data-reveal style={`--i: ${i}`}>
           <span class="why__no" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
           <h3 class="h3">{r.title}</h3>
           <p class="why__text"><Fragment set:html={ph(r.text)} /></p>
@@ -35,10 +35,10 @@ const reasons = [
     </ol>
   </div>
 
-  <div class="why__indonesia section--sand">
+  <div class="why__indonesia section--sand" data-sea="contours">
     <div class="wrap">
-      <h3 class="why__ind-title">Why Indonesia</h3>
-      <p class="statement why__ind-text">
+      <h3 class="why__ind-title" data-reveal>Why Indonesia</h3>
+      <p class="statement why__ind-text" data-reveal style="--i: 1">
         Indonesia is one of the world's leading seafood producers, and many US importers already buy Indonesian crab meat, tuna and snapper. For squid and octopus, it is a reliable second source alongside China, Thailand and Vietnam.
       </p>
     </div>

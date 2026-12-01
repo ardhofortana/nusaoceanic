@@ -207,6 +207,8 @@ a:hover { text-decoration-thickness: 2px; }
 .btn--primary { background: var(--teal); color: var(--white); }
 .btn--primary:hover { background: var(--teal-dark); text-decoration: underline; text-underline-offset: 0.2em; }
 .btn--primary:active { background: var(--navy); }
+.btn { transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease, transform 0.2s var(--ease-out); }
+.btn:active:not(:disabled) { transform: scale(0.97); }
 .btn--primary:disabled { background: var(--muted); opacity: 0.7; text-decoration: none; }
 
 .btn--outline { color: var(--navy); border-color: var(--navy); }
@@ -245,6 +247,29 @@ mark.ph {
   border-radius: 2px;
   white-space: nowrap;
 }
+
+/* ---------- Motion ----------
+   Only with html.motion-ok (no reduced-motion preference, JS running).
+   One reveal style for the whole page: a short rise and fade, once. */
+:root { --ease-out: cubic-bezier(0.16, 1, 0.3, 1); }
+.motion-ok [data-reveal] {
+  opacity: 0;
+  transform: translate3d(0, 1.25rem, 0);
+  transition: opacity 0.9s var(--ease-out), transform 0.9s var(--ease-out);
+  transition-delay: calc(var(--i, 0) * 90ms);
+}
+.motion-ok [data-reveal].is-in { opacity: 1; transform: none; }
+/* Large titles rise from behind their own baseline */
+.motion-ok [data-reveal-line] { display: block; overflow: hidden; padding: 0 0.1em 0.18em; margin: 0 -0.1em -0.18em; }
+.motion-ok [data-reveal-line] > span { display: inline-block; transform: translate3d(0, 112%, 0); transition: transform 1.25s var(--ease-out); }
+.motion-ok [data-reveal-line].is-in > span { transform: none; }
+/* If the script never runs, show everything after 3 s */
+.motion-ok.reveal-fallback:not(.reveal-live) [data-reveal],
+.motion-ok.reveal-fallback:not(.reveal-live) [data-reveal-line] > span { opacity: 1; transform: none; }
+
+/* WebGL backgrounds sit behind the section's content */
+[data-sea] { position: relative; isolation: isolate; }
+.sea-canvas { position: absolute; inset: 0; z-index: -1; display: block; width: 100%; height: 100%; pointer-events: none; }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {

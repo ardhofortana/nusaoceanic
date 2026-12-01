@@ -105,9 +105,10 @@ const links = [
     font-size: 0.9375rem;
     font-weight: 500;
     padding-block: 0.75rem;
-    border-bottom: 1px solid transparent;
+    background: linear-gradient(currentColor, currentColor) 0 calc(100% - 0.6rem) / 0% 1px no-repeat;
+    transition: background-size 0.45s var(--ease-out);
   }
-  .nav__link:hover { border-bottom-color: currentColor; }
+  .nav__link:hover { background-size: 100% 1px; }
   .nav__link:active { opacity: 0.7; }
   .nav__cta { min-height: 2.75rem; padding-inline: 1.125rem; font-size: 0.9375rem; }
 

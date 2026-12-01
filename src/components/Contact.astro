@@ -1,8 +1,6 @@
 ---
-import { Picture } from 'astro:assets';
 import SectionHead from './SectionHead.astro';
-import { img as getImg } from '../lib/img';
-import { site, waLink, mailingAddress, images } from '../data/site';
+import { site, waLink, mailingAddress } from '../data/site';
 import { ph } from '../lib/ph';
 
 const intro = `Send us the product, size and volume you need. We reply within ${site.replyTime} with specifications, a price range and sample options. We are in Indonesia (UTC+7), so a message sent during your afternoon is usually answered by your next morning.`;
@@ -23,12 +21,9 @@ const uniqueCountries = [...new Set(countries)].filter((n) => n !== 'United Stat
 
 const products = ['Loligo squid', 'Baby octopus', 'Snapper', 'Crab meat', 'Canned tuna', 'Other'];
 const wa = waLink();
-const water = images.water;
 const founderMailOk = !site.founderEmail.includes('[');
 ---
-<section class="contact on-dark" id="contact" aria-labelledby="contact-title">
-  {water && <Picture class="contact__bg" src={getImg(water.file)} alt="" widths={[800, 1400, 2000]} sizes="100vw" formats={['avif', 'webp']} loading="lazy" decoding="async" />}
-  <div class="contact__shade" aria-hidden="true"></div>
+<section class="contact on-dark" id="contact" aria-labelledby="contact-title" data-sea="water">
 
   <div class="wrap grid contact__inner">
     <div class="contact__info">
@@ -53,7 +48,6 @@ const founderMailOk = !site.founderEmail.includes('[');
           <dd><Fragment set:html={ph(mailingAddress())} /></dd>
         </div>
       </dl>
-      {water?.placeholder && <p class="contact__ai"><span class="ai-tag">AI placeholder</span> {water.caption}</p>}
     </div>
 
     <div class="panel">
@@ -146,6 +140,9 @@ const founderMailOk = !site.founderEmail.includes('[');
       </div>
     </div>
   </div>
+  <button class="sea-pause" type="button" data-sea-pause aria-pressed="false" hidden>
+    <span class="sea-pause__icon" aria-hidden="true"></span><span>Pause background</span>
+  </button>
 </section>
 
 <style>
@@ -156,11 +153,33 @@ const founderMailOk = !site.founderEmail.includes('[');
     background: var(--navy);
     padding-block: var(--section-y);
   }
-  .contact :global(.contact__bg),
-  .contact :global(.contact__bg img) {
-    position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -2;
+  /* Shown until (or instead of) the WebGL sea: the same deep navy, still */
+  .contact { background: radial-gradient(120% 90% at 40% 35%, #0e3657 0%, var(--navy) 45%, #071b2c 100%); }
+  .contact.has-sea { background: #071b2c; }
+
+  .sea-pause {
+    position: absolute;
+    right: max(var(--pad-x), env(safe-area-inset-right, 0px));
+    bottom: 1rem;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    min-height: 2.75rem;
+    padding: 0 0.875rem;
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    border-radius: var(--radius);
+    background: rgba(7, 27, 44, 0.55);
+    color: var(--muted-on-navy);
+    font: inherit;
+    font-size: var(--fs-small);
+    transition: color 0.2s ease, border-color 0.2s ease;
   }
-  .contact__shade { position: absolute; inset: 0; z-index: -1; background: rgba(11, 46, 74, 0.6); }
+  .sea-pause:hover { color: var(--white); border-color: var(--white); text-decoration: underline; text-underline-offset: 0.2em; }
+  .sea-pause:active { transform: scale(0.97); }
+  .sea-pause__icon { width: 0.75rem; height: 0.75rem; display: inline-grid; grid-auto-flow: column; gap: 3px; }
+  .sea-pause__icon::before, .sea-pause__icon::after { content: ''; width: 3px; height: 100%; background: currentColor; }
+  .sea-pause[aria-pressed='true'] .sea-pause__icon { width: 0; height: 0; border-style: solid; border-width: 6px 0 6px 10px; border-color: transparent transparent transparent currentColor; gap: 0; }
+  .sea-pause[aria-pressed='true'] .sea-pause__icon::before, .sea-pause[aria-pressed='true'] .sea-pause__icon::after { display: none; }
   .contact a { color: var(--white); }
 
   .contact__inner { row-gap: 3rem; align-items: start; }

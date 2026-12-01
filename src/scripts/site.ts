@@ -199,8 +199,112 @@ function initTurnstile() {
   io.observe(widget);
 }
 
+/* ---------- Motion (owner request: smooth, minimal, elegant) ---------- */
+// html.motion-ok is set in <head> unless the visitor prefers reduced motion.
+const motionOK = () => document.documentElement.classList.contains('motion-ok');
+const EASE = 'cubic-bezier(0.16, 1, 0.3, 1)';
+
+/* Scroll reveal: one short rise-and-fade, once per element */
+function initReveal() {
+  if (!motionOK()) return;
+  document.documentElement.classList.add('reveal-live');
+  // Position check on scroll (not IntersectionObserver alone), so elements that a
+  // fast scroll or an anchor jump skips past are shown too.
+  const pending = new Set(document.querySelectorAll<HTMLElement>('[data-reveal], [data-reveal-line]'));
+  let queued = false;
+  const check = () => {
+    queued = false;
+    const bottom = window.innerHeight * 0.92;
+    pending.forEach((el) => {
+      const r = el.getBoundingClientRect();
+      if (r.top < bottom && r.left < window.innerWidth && r.right > 0) {
+        el.classList.add('is-in');
+        pending.delete(el);
+      }
+    });
+    if (!pending.size) {
+      window.removeEventListener('scroll', queue);
+      window.removeEventListener('resize', queue);
+    }
+  };
+  const queue = () => { if (!queued) { queued = true; requestAnimationFrame(check); } };
+  window.addEventListener('scroll', queue, { passive: true });
+  window.addEventListener('resize', queue, { passive: true });
+  // cards that sit off to the side in a carousel appear as they slide in
+  document.querySelectorAll('[data-carousel-track]').forEach((t) => t.addEventListener('scroll', queue, { passive: true }));
+  queue();
+}
+
+/* Hero: the photo settles in on load, then drifts slower than the page */
+function initHeroMotion() {
+  const hero = document.querySelector<HTMLElement>('.hero');
+  const media = hero?.querySelector<HTMLElement>('.hero__media');
+  if (!hero || !media || !motionOK()) return;
+  requestAnimationFrame(() => requestAnimationFrame(() => hero.classList.add('is-settled')));
+  const wide = window.matchMedia('(min-width: 64rem)');
+  let ticking = false;
+  const update = () => {
+    ticking = false;
+    const y = window.scrollY;
+    media.style.transform = wide.matches && y < hero.offsetHeight ? `translate3d(0, ${(y * 0.18).toFixed(1)}px, 0)` : '';
+  };
+  window.addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
+  wide.addEventListener('change', update);
+}
+
+/* FAQ: answers open and close smoothly; the details element stays native */
+function initFaqMotion() {
+  if (!motionOK()) return;
+  document.querySelectorAll<HTMLDetailsElement>('.faq__item').forEach((d) => {
+    const summary = d.querySelector('summary');
+    const body = d.querySelector<HTMLElement>('.faq__a');
+    if (!summary || !body) return;
+    let anim: Animation | null = null;
+    summary.addEventListener('click', (e) => {
+      e.preventDefault();
+      anim?.cancel();
+      if (d.open) {
+        d.classList.add('is-closing');
+        anim = body.animate(
+          [{ height: `${body.offsetHeight}px`, opacity: 1 }, { height: '0px', opacity: 0 }],
+          { duration: 320, easing: EASE },
+        );
+        anim.onfinish = () => { d.open = false; d.classList.remove('is-closing'); anim = null; };
+      } else {
+        d.open = true;
+        anim = body.animate(
+          [{ height: '0px', opacity: 0 }, { height: `${body.offsetHeight}px`, opacity: 1 }],
+          { duration: 460, easing: EASE },
+        );
+        anim.onfinish = () => { anim = null; };
+      }
+    });
+  });
+}
+
+/* WebGL backgrounds: Three.js loads only when such a section comes near */
+function initSea() {
+  const hosts = document.querySelectorAll<HTMLElement>('[data-sea]');
+  if (!hosts.length || !('IntersectionObserver' in window)) return;
+  const io = new IntersectionObserver(
+    (entries) => entries.forEach((e) => {
+      if (!e.isIntersecting) return;
+      io.unobserve(e.target);
+      import('./sea-gl')
+        .then((m) => m.mountSea(e.target as HTMLElement))
+        .catch(() => { /* the CSS background stays */ });
+    }),
+    { rootMargin: '600px 0px' },
+  );
+  hosts.forEach((h) => io.observe(h));
+}
+
 initHeader();
 initMenu();
 initForm();
 initCarousels();
 initTurnstile();
+initReveal();
+initHeroMotion();
+initFaqMotion();
+initSea();

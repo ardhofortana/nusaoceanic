@@ -11,21 +11,21 @@ const founderPhoto = images.founder;
   <div class="wrap about">
     <SectionHead no="05" name="About" id="about-title" subtitle="A sourcing partner on the ground in Indonesia." class="about__shead" />
     <div>
-      <p class="about__lead">
+      <p class="about__lead" data-reveal>
         <Fragment set:html={ph(`Nusa Oceanic is an Indonesian seafood sourcing agent based in ${site.city}, Indonesia. We help importers and distributors find reliable processors, get clear specifications and keep orders on track until they are delivered.`)} />
       </p>
-      <p class="about__p">We are on the ground in Indonesia and deal with established processors directly, so your questions get quick, straight answers.</p>
+      <p class="about__p" data-reveal style="--i: 1">We are on the ground in Indonesia and deal with established processors directly, so your questions get quick, straight answers.</p>
     </div>
   </div>
 
   <div class="wrap grid about__blocks">
-    <div class="about__block about__block--a">
+    <div class="about__block about__block--a" data-reveal>
       <h3 class="h3">How we are set up</h3>
       <p>
         Nusa Oceanic does not own a processing plant. We work as your agent with a small network of partner processors and exporters in Indonesia. Our partners produce, pack and export the goods. Sales contracts, invoices and export documents are issued in their name. We stay involved at every step: specifications, samples, quality checks before loading, and follow-up after delivery.
       </p>
     </div>
-    <div class="about__block about__block--b">
+    <div class="about__block about__block--b" data-reveal style="--i: 1">
       <h3 class="h3">What we care about</h3>
       <p>
         What we quote is what you receive: species, size, glaze and net weight. Catch area and catch method are documented for every lot. If we cannot supply something, or a product cannot enter the US, we tell you up front.
@@ -34,7 +34,7 @@ const founderPhoto = images.founder;
   </div>
 
   <div class="wrap">
-    <div class:list={['founder', { 'founder--photo': founderPhoto }]}>
+    <div class:list={['founder', { 'founder--photo': founderPhoto }]} data-reveal>
       {founderPhoto && (
         <Figure class="founder__photo" src={getImg(founderPhoto.file)} alt={founderPhoto.alt} caption={founderPhoto.caption} placeholder={founderPhoto.placeholder} widths={[320, 640]} sizes="12rem" />
       )}
