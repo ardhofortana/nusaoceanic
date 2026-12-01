@@ -29,7 +29,7 @@ export const site = {
     tunaDolphinSafeIssuer: false, // "Partner cannery" issues dolphin-safe documentation
     crabMeatOnSite: false, // keep pasteurized crab meat on the site
     cannedTunaOnSite: true, // owner confirmed a canned tuna supplier (1 Dec 2026)
-    tunaPrivateLabel: false,
+    tunaPrivateLabel: true, // offered on the tuna supplier's own site (checked 1 Dec 2026)
   },
 
   // Quote and order terms
@@ -92,10 +92,10 @@ export const specs = [
   },
   {
     product: 'Canned tuna',
-    species: '<i>Katsuwonus pelamis</i> (skipjack) or <i>Thunnus albacares</i> (yellowfin) [confirm species]',
-    forms: 'Solid, chunk or flakes; in oil, water or brine',
-    sizes: '[can sizes, e.g. 185 g, 1.88 kg]',
-    packing: '[e.g. 48 cans per carton]; private label available [confirm]',
+    species: 'Light meat tuna: <i>Katsuwonus pelamis</i> (skipjack) or <i>Thunnus albacares</i> (yellowfin) [confirm species]',
+    forms: 'Solid, chunk, flakes or shredded; in vegetable oil',
+    sizes: 'Net weight per can: 80 g (2.8 oz), 100 g (3.5 oz), 160 g (5.6 oz), 165 g (5.8 oz), 185 g (6.5 oz), 1,750 g (61.7 oz)',
+    packing: '[cans per carton]; private label available',
     catchMethod: '[confirm]; dolphin-safe documentation with every shipment',
   },
 ];

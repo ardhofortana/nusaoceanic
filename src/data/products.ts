@@ -29,7 +29,7 @@ export const products: Product[] = [
   },
   {
     name: 'Canned tuna',
-    text: `${site.tunaSpecies[0].toUpperCase()}${site.tunaSpecies.slice(1)}: solid, chunk or flakes in oil, water or brine. Private label available${confirmTag(site.confirmed.tunaPrivateLabel)}.`,
+    text: `Light meat tuna (${site.tunaSpecies}): solid, chunk, flakes or shredded, in vegetable oil. Cans from 80 g to 1,750 g. Private label available${confirmTag(site.confirmed.tunaPrivateLabel)}.`,
     image: { file: 'canned-tuna.jpg', alt: 'Open can of tuna chunks in water', placeholder: false },
   },
 ];
