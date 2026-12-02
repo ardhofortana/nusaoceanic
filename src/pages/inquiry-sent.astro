@@ -1,0 +1,16 @@
+---
+// Shown after a form post without JavaScript (public/inquiry.php redirects here).
+import Base from '../layouts/Base.astro';
+import { site } from '../data/site';
+---
+<Base title="Inquiry sent | Nusa Oceanic" description="Your inquiry has been sent to Nusa Oceanic." path="/inquiry-sent" home={false} noindex>
+  <section class="section">
+    <div class="wrap">
+      <div class="measure">
+        <h1 class="h-sub" style="margin-bottom: 1.5rem">Inquiry sent</h1>
+        <p>Thank you. We have received your inquiry and will reply within {site.replyTime}.</p>
+        <p style="margin-top: 2rem"><a class="btn btn--primary" href="/">Back to the home page</a></p>
+      </div>
+    </div>
+  </section>
+</Base>

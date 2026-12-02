@@ -33,7 +33,7 @@ const founderPhoto = images.founder;
     </div>
   </div>
 
-  <div class="wrap">
+  {site.founderName && (<div class="wrap">
     <div class:list={['founder', { 'founder--photo': founderPhoto }]} data-reveal>
       {founderPhoto && (
         <Figure class="founder__photo" src={getImg(founderPhoto.file)} alt={founderPhoto.alt} caption={founderPhoto.caption} placeholder={founderPhoto.placeholder} widths={[320, 640]} sizes="12rem" />
@@ -42,7 +42,7 @@ const founderPhoto = images.founder;
       <p class="founder__name"><Fragment set:html={ph(`${site.founderName}, Founder.`)} /></p>
       <p class="founder__bio"><Fragment set:html={ph(site.founderBio)} /></p>
     </div>
-  </div>
+  </div>)}
 </section>
 
 <style>

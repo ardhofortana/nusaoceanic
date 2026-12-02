@@ -64,7 +64,10 @@ const home = pages.find((p) => p.f === 'index.html');
 if (home) {
   const ep = home.html.match(/data-endpoint(?:="([^"]*)")?/);
   check(!!ep?.[1], 'index.html: inquiry form endpoint set (src/data/site.ts formEndpoint)');
-  check(home.html.includes('class="cf-turnstile"'), 'index.html: Turnstile spam protection set (turnstileSiteKey)');
+  check(
+    home.html.includes('class="cf-turnstile"') || fs.existsSync(path.join(dist, 'inquiry.php')),
+    'index.html: spam protection (inquiry.php: honeypot, time on page, rate limit; or Turnstile)',
+  );
   check(/href="https:\/\/wa\.me\/\d{8,15}"/.test(home.html), 'index.html: WhatsApp link with a real number (whatsappNumber)');
   check(home.html.includes('application/ld+json') && !home.html.includes('ratingValue'), 'index.html: Organization JSON-LD, no ratings');
 }

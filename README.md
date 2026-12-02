@@ -54,12 +54,13 @@ The `packing`, `partnerFacility` and `founder` slots are `null`, so they stay hi
 
 ## Inquiry form
 
-1. Create a form with a service that emails each submission to `sales@nusaoceanic.com` (Formspree, Netlify Forms, a Cloudflare Pages Function or similar).
-2. Paste its endpoint URL into `formEndpoint` in `src/data/site.ts`.
-3. The honeypot field is named `_gotcha`, which Formspree filters automatically. Other services may need it configured.
-4. For Turnstile, put the public site key in `turnstileSiteKey`. The token only protects the form if your form service (or a Pages Function) verifies it server-side; check that before relying on it, or use the service's own CAPTCHA.
+The form posts to `public/inquiry.php`, which runs on the cPanel hosting and emails each inquiry to `sales@nusaoceanic.com` (Reply-To is the buyer, so a reply goes straight to them). It keeps no copy of the inquiry; the only file it writes is an hourly rate-limit counter keyed by a one-way hash of the visitor's IP, in `~/.nusaoceanic-forms/` outside `public_html`.
 
-Until an endpoint is set, submitting shows "This form is not connected yet. Please email sales@nusaoceanic.com", so nothing is silently lost.
+Spam checks: same-site origin, a hidden honeypot field, time on page (under 3 s is treated as a bot), and at most 5 inquiries per hour per connection. Bots get a normal "sent" answer, and nothing is emailed. Without JavaScript the form still works and lands on `/inquiry-sent` or `/inquiry-failed`.
+
+**The mailbox `sales@nusaoceanic.com` must exist** (cPanel > Email Accounts), or inquiries are not delivered. After creating it, send one test inquiry from the live site and check it arrives and is not in spam.
+
+Cloudflare Turnstile remains optional (`turnstileSiteKey`); it would need its secret checked in `inquiry.php`.
 
 ## Deploy (cPanel hosting)
 

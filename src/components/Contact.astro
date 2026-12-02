@@ -22,7 +22,7 @@ const uniqueCountries = [...new Set(countries)].filter((n) => n !== 'United Stat
 
 const products = ['Loligo squid', 'Baby octopus', 'Snapper', 'Crab meat', 'Canned tuna', 'Other'];
 const wa = waLink();
-const founderMailOk = !site.founderEmail.includes('[');
+const founderMailOk = !!site.founderEmail && !site.founderEmail.includes('[');
 ---
 <section class="contact on-dark" id="contact" aria-labelledby="contact-title" data-sea="water">
 
@@ -36,10 +36,12 @@ const founderMailOk = !site.founderEmail.includes('[');
           <dt>Email</dt>
           <dd><a href={`mailto:${site.email}`}>{site.email}</a></dd>
         </div>
+        {site.founderName && (
         <div>
-          <dt><Fragment set:html={ph(`${site.founderName}, Founder`)} /></dt>
-          <dd>{founderMailOk ? <a href={`mailto:${site.founderEmail}`}>{site.founderEmail}</a> : <Fragment set:html={ph(site.founderEmail)} />}</dd>
-        </div>
+            <dt><Fragment set:html={ph(`${site.founderName}, Founder`)} /></dt>
+            <dd>{founderMailOk ? <a href={`mailto:${site.founderEmail}`}>{site.founderEmail}</a> : <Fragment set:html={ph(site.founderEmail)} />}</dd>
+          </div>
+        )}
         <div>
           <dt>WhatsApp</dt>
           <dd>{wa ? <a href={wa}><Fragment set:html={ph(site.whatsappDisplay)} /></a> : <Fragment set:html={ph(site.whatsappDisplay)} />}</dd>
@@ -94,7 +96,7 @@ const founderMailOk = !site.founderEmail.includes('[');
             <div class="checks__list">
               {products.map((p, i) => (
                 <label class="check">
-                  <input type="checkbox" name="products" value={p} id={`f-prod-${i}`} />
+                  <input type="checkbox" name="products[]" value={p} id={`f-prod-${i}`} />
                   <span>{p}</span>
                 </label>
               ))}

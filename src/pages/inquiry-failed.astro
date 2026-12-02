@@ -1,0 +1,16 @@
+---
+// Shown after a form post without JavaScript that could not be sent.
+import Base from '../layouts/Base.astro';
+import { site } from '../data/site';
+---
+<Base title="Inquiry not sent | Nusa Oceanic" description="Your inquiry could not be sent." path="/inquiry-failed" home={false} noindex>
+  <section class="section">
+    <div class="wrap">
+      <div class="measure">
+        <h1 class="h-sub" style="margin-bottom: 1.5rem">Inquiry not sent</h1>
+        <p>We could not send your inquiry. Check that the required fields are filled in and try again, or email us at <a href={`mailto:${site.email}`}>{site.email}</a>.</p>
+        <p style="margin-top: 2rem"><a class="btn btn--primary" href="/#contact">Back to the inquiry form</a></p>
+      </div>
+    </div>
+  </section>
+</Base>

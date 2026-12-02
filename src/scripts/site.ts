@@ -75,7 +75,7 @@ function initForm() {
   if (!form || !done) return;
   const status = form.querySelector<HTMLElement>('.form__status')!;
   const submit = form.querySelector<HTMLButtonElement>('button[type="submit"]')!;
-  const boxes = [...form.querySelectorAll<HTMLInputElement>('input[name="products"]')];
+  const boxes = [...form.querySelectorAll<HTMLInputElement>('input[name="products[]"]')];
   const boxError = document.getElementById('products-error')!;
   const endpoint = form.dataset.endpoint ?? '';
 
@@ -94,7 +94,7 @@ function initForm() {
 
   form.addEventListener('input', (e) => {
     const el = e.target as HTMLInputElement;
-    if (el.name === 'products') checkBoxes();
+    if (el.name === 'products[]') checkBoxes();
     else if (el.getAttribute('aria-invalid') === 'true' && el.checkValidity()) el.removeAttribute('aria-invalid');
   });
 
@@ -104,7 +104,7 @@ function initForm() {
     checkBoxes();
     const fields = [...form.querySelectorAll<HTMLInputElement>('input, select, textarea')];
     fields.forEach((f) => {
-      if (f.name !== 'products' && f.name !== '_gotcha') {
+      if (f.name !== 'products[]' && f.name !== '_gotcha') {
         if (f.checkValidity()) f.removeAttribute('aria-invalid');
         else f.setAttribute('aria-invalid', 'true');
       }
@@ -115,6 +115,7 @@ function initForm() {
     }
 
     const data = new FormData(form);
+    data.set('_e', String(Math.round(performance.now()))); // time on page, for the server's spam check
     // Honeypot filled: almost certainly a bot. Show success, send nothing.
     if (String(data.get('_gotcha') ?? '').trim()) return showDone();
 
@@ -128,10 +129,15 @@ function initForm() {
     setStatus('sending', 'Sending your inquiry…');
     try {
       const res = await fetch(endpoint, { method: 'POST', body: data, headers: { Accept: 'application/json' } });
-      if (!res.ok) throw new Error(String(res.status));
+      if (!res.ok) {
+        let msg = '';
+        try { msg = (await res.json()).error ?? ''; } catch { /* not JSON */ }
+        throw new Error(msg);
+      }
       showDone();
-    } catch {
-      setStatus('error', `We could not send your inquiry. Please try again, or email ${SALES_EMAIL}.`);
+    } catch (err) {
+      const msg = err instanceof Error && err.message ? err.message : `We could not send your inquiry. Please try again, or email ${SALES_EMAIL}.`;
+      setStatus('error', msg);
       submit.disabled = false;
       submit.textContent = 'Send inquiry';
     }

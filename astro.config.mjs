@@ -6,5 +6,5 @@ export default defineConfig({
   site: 'https://nusaoceanic.com',
   trailingSlash: 'never',
   build: { format: 'file' },
-  integrations: [sitemap()],
+  integrations: [sitemap({ filter: (page) => !/\/(404|inquiry-sent|inquiry-failed)\/?$/.test(page) })],
 });

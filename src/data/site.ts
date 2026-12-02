@@ -7,56 +7,58 @@ export const site = {
   url: 'https://nusaoceanic.com',
   email: 'sales@nusaoceanic.com',
 
-  // Location and contact
-  city: '[City]',
-  street: '[street]',
-  postalCode: '[postal code]',
-  whatsappDisplay: '[+62 …]',
-  // Digits only, no + or spaces, e.g. 6281234567890. Leave '' until known.
-  whatsappNumber: '',
+  // Location and contact (owner, spreadsheet of 2 Dec 2026)
+  city: 'Surabaya',
+  street: 'International Village 1 B6/2, Citraland',
+  postalCode: '60217',
+  whatsappDisplay: '+62 812 3140 800',
+  // Digits only, no + or spaces
+  whatsappNumber: '628123140800',
 
-  // Founder
-  founderName: '[Your name]',
-  founderEmail: '[yourname]@nusaoceanic.com',
-  founderBio:
-    '[One or two sentences about yourself, e.g. background, why you started Nusa Oceanic, languages spoken.]',
+  // Founder: the owner chose not to show a founder (2 Dec 2026). Fill these
+  // three to bring the block back in About and Contact.
+  founderName: '',
+  founderEmail: '',
+  founderBio: '',
 
   // Set to true once the owner has confirmed the claim. While false, the
   // claim is followed by a visible [confirm] marker.
   confirmed: {
-    partnersCertified: false, // HACCP-certified and FDA-registered (hero, reasons, FAQ, meta)
-    quoteTerms: false, // FOB Indonesia or CFR to your US port
-    tunaDolphinSafeIssuer: false, // "Partner cannery" issues dolphin-safe documentation
-    crabMeatOnSite: false, // keep pasteurized crab meat on the site
+    partnersCertified: true, // owner: yes (2 Dec 2026)
+    quoteTerms: true, // owner: both FOB and CFR (2 Dec 2026)
+    tunaDolphinSafeIssuer: true, // owner: issued by the partner (2 Dec 2026)
+    crabMeatOnSite: true, // owner: keep (2 Dec 2026)
     cannedTunaOnSite: true, // owner confirmed a canned tuna supplier (1 Dec 2026)
     tunaPrivateLabel: true, // offered on the tuna supplier's own site (checked 1 Dec 2026)
   },
 
-  // Quote and order terms
-  replyTime: 'one business day [adjust]',
-  quoteDays: '[2]',
-  paymentTermsExample: '[e.g. deposit plus balance against documents]',
-  sampleCost: '[confirm who pays]',
-  firstOrderPayment:
-    '[30% deposit and 70% against a copy of the bill of lading, or a letter of credit at sight] [confirm]',
+  // Quote and order terms. Owner answers of 2 Dec 2026; "Usually" and
+  // "for example" wording is Claude's suggestion where the owner asked for one.
+  replyTime: '24 hours',
+  quoteTime: '48 hours',
+  paymentTermsExample: '(for example, a deposit with the balance paid against shipping documents, or a letter of credit)',
+  sampleCost: "at the buyer's cost",
+  paymentTermsFaq: 'Terms are agreed directly with the exporter and differ from partner to partner. We confirm them with your quote.',
   minimumOrder:
-    '[One 20 ft reefer container per order; mixed containers of several products are possible] [confirm]',
-  leadTime: '[3 to 5 weeks, depending on product and season] [confirm]',
-  privateLabel: '[Yes, private label packing is available for orders of one container or more] [confirm]',
-  inspectionCost: '[confirm who pays]',
-  tunaSpecies: 'skipjack or yellowfin [confirm]',
+    'Usually one 20 ft reefer container per order. Mixed containers of several products are possible, depending on the partner.',
+  leadTime: 'Usually 3 to 5 weeks, depending on the product, the season and the packing.',
+  privateLabel: 'Yes. Private label packing is available; minimum quantities depend on the product and the partner.',
+  inspectionCost: "at the buyer's cost",
+  tunaSpecies: 'skipjack or yellowfin',
 
   // Privacy notice
-  privacyLastUpdated: '[date of launch]',
+  privacyLastUpdated: '1 December 2026',
 
-  // Inquiry form. Paste the Formspree (or similar) endpoint URL here.
-  formEndpoint: '',
-  // Cloudflare Turnstile site key (public). Leave '' until set up.
+  // Inquiry form: handled by public/inquiry.php on the owner's hosting,
+  // which emails each inquiry to sales@nusaoceanic.com.
+  formEndpoint: '/inquiry.php',
+  // Cloudflare Turnstile site key (public). Optional; the PHP handler has its
+  // own honeypot, timing and rate-limit checks.
   turnstileSiteKey: '',
 } as const;
 
 export const mailingAddress = () =>
-  `${site.street}, ${site.city}, ${site.postalCode}, Indonesia`;
+  `${site.street}, ${site.city} ${site.postalCode}, Indonesia`;
 
 export const confirmTag = (ok: boolean, what = '') =>
   ok ? '' : what ? ` [confirm: ${what}]` : ' [confirm]';
@@ -66,37 +68,39 @@ export const waLink = () =>
 
 // Specification table. Bracketed values are examples to replace.
 export const specs = [
+  // Species: owner partners' usual genus. Grades and packing: common market
+  // values, marked as such. Catch method is never guessed: it is stated per lot.
   {
     product: 'Loligo squid',
-    species: '<i>Uroteuthis</i> spp. (Loligo) [confirm species]',
+    species: '<i>Uroteuthis</i> spp. (Loligo)',
     forms: 'Whole round; cleaned tube and tentacles; tubes; rings',
-    sizes: '[e.g. U/5, 5/10, 10/20 pcs/kg]',
-    packing: '[e.g. 1 kg IQF bags x 10 per carton; 2 kg blocks x 6]',
-    catchMethod: '[e.g. jigging / light lift net]',
+    sizes: 'Common grades: U/5, 5/10, 10/20, 20/40 pcs/kg',
+    packing: 'Typically 1 kg IQF bags x 10, or 2 kg blocks x 6, per carton; or to your specification',
+    catchMethod: 'Recorded per lot on the catch documentation',
   },
   {
     product: 'Baby octopus',
-    species: '<i>Amphioctopus</i> spp. [confirm species]',
+    species: '<i>Amphioctopus</i> spp.',
     forms: 'Whole cleaned, IQF',
-    sizes: '[e.g. 20/40, 40/60, 60/80 pcs/kg]',
-    packing: '[e.g. 1 kg bags x 10 per carton]',
-    catchMethod: '[confirm]',
+    sizes: 'Common grades: 20/40, 40/60, 60/80 pcs/kg',
+    packing: 'Typically 1 kg IQF bags x 10 per carton; or to your specification',
+    catchMethod: 'Recorded per lot on the catch documentation',
   },
   {
     product: 'Snapper',
-    species: '<i>Lutjanus malabaricus</i>, <i>L. argentimaculatus</i> [confirm species]',
+    species: '<i>Lutjanus malabaricus</i>, <i>L. argentimaculatus</i>',
     forms: 'Whole round; gutted and scaled; skin-on fillets',
-    sizes: '[whole: 300–500 g, 500–1,000 g, 1–2 kg; fillets: 4–6, 6–8, 8–10 oz]',
-    packing: '[e.g. IQF, individually vacuum-packed fillets, 10 lb cartons]',
-    catchMethod: 'Bottom longline or traps [confirm]',
+    sizes: 'Whole: 300–500 g, 500–1,000 g, 1–2 kg. Fillets: 4–6, 6–8, 8–10 oz',
+    packing: 'Typically IQF; fillets individually vacuum-packed in 10 lb cartons; or to your specification',
+    catchMethod: 'Bottom longline or traps',
   },
   {
     product: 'Canned tuna',
-    species: 'Light meat tuna: <i>Katsuwonus pelamis</i> (skipjack) or <i>Thunnus albacares</i> (yellowfin) [confirm species]',
+    species: 'Light meat tuna: <i>Katsuwonus pelamis</i> (skipjack) or <i>Thunnus albacares</i> (yellowfin), as agreed per order',
     forms: 'Solid, chunk, flakes or shredded; in vegetable oil',
     sizes: 'Net weight per can: 80 g (2.8 oz), 100 g (3.5 oz), 160 g (5.6 oz), 165 g (5.8 oz), 185 g (6.5 oz), 1,750 g (61.7 oz)',
-    packing: '[cans per carton]; private label available',
-    catchMethod: '[confirm]; dolphin-safe documentation with every shipment',
+    packing: 'Cans per carton to your order; private label available',
+    catchMethod: 'Recorded per lot; dolphin-safe documentation with every shipment',
   },
 ];
 
