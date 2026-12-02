@@ -25,6 +25,7 @@ The site uses the brief's copy word for word, except for the changes below. Each
 | 20 | FAQ samples, Quality inspection | "[confirm who pays]" | "at the buyer's cost" | Owner answer. |
 | 21 | Spec table | Bracketed examples, species with [confirm] | Genus-level species; "Common grades" and "Typically … or to your specification" for sizes and packing; catch method "Recorded per lot on the catch documentation" for squid, octopus and tuna | Owner asked for suggestions. Grades and packing are common market values, labelled as such. Catch method is a US import (MMPA) matter, so it is not guessed; snapper keeps "Bottom longline or traps", which its product copy already states. |
 | 22 | Canned tuna species | "skipjack or yellowfin [confirm]" | "skipjack or yellowfin", "as agreed per order" in the table | Owner asked for a suggestion; both are light meat tuna. |
+| 23 | Contact address (Contact, footer, privacy notice, 404, form messages, structured data) | sales@nusaoceanic.com | ardho@nusaoceanic.com | Owner decision (2 Dec 2026): two mailboxes only, Ardho and Amries. The inquiry form emails both. |
 | 9 | Products, crab meat and canned tuna | Internal owner notes in brackets | `[confirm: keep on site]` | Internal notes stay out of a public repo and site; the marker still blocks launch until the owner decides. |
 
 ## Added interface text

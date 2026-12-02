@@ -1,7 +1,7 @@
 // Small progressive enhancements. The page works without this file:
 // links still scroll, the FAQ still opens, the header is simply solid.
 
-const SALES_EMAIL = 'sales@nusaoceanic.com';
+const SALES_EMAIL = 'ardho@nusaoceanic.com';
 
 /* Header: clear at the very top, frosted glass as soon as the page scrolls */
 function initHeader() {

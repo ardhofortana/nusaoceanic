@@ -1,5 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
+import { site } from '../data/site';
 ---
 <Base
   title="Page not found | Nusa Oceanic"
@@ -15,7 +16,7 @@ import Base from '../layouts/Base.astro';
         <p class="nf__text">This address does not exist on our site. The home page has our products, how we work and the inquiry form.</p>
         <p class="nf__actions">
           <a class="btn btn--primary" href="/">Go to the home page</a>
-          <a class="nf__link" href={`mailto:sales@nusaoceanic.com`}>sales@nusaoceanic.com</a>
+          <a class="nf__link" href={`mailto:${site.email}`}>{site.email}</a>
         </p>
       </div>
     </div>

@@ -5,7 +5,8 @@
 export const site = {
   name: 'Nusa Oceanic',
   url: 'https://nusaoceanic.com',
-  email: 'sales@nusaoceanic.com',
+  // Public contact address (owner, 2 Dec 2026: Ardho's mailbox; no sales@)
+  email: 'ardho@nusaoceanic.com',
 
   // Location and contact (owner, spreadsheet of 2 Dec 2026)
   city: 'Surabaya',
@@ -50,7 +51,7 @@ export const site = {
   privacyLastUpdated: '1 December 2026',
 
   // Inquiry form: handled by public/inquiry.php on the owner's hosting,
-  // which emails each inquiry to sales@nusaoceanic.com.
+  // which emails each inquiry to both partners (see TO in that file).
   formEndpoint: '/inquiry.php',
   // Cloudflare Turnstile site key (public). Optional; the PHP handler has its
   // own honeypot, timing and rate-limit checks.

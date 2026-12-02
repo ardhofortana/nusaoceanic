@@ -54,11 +54,11 @@ The `packing`, `partnerFacility` and `founder` slots are `null`, so they stay hi
 
 ## Inquiry form
 
-The form posts to `public/inquiry.php`, which runs on the cPanel hosting and emails each inquiry to `sales@nusaoceanic.com` (Reply-To is the buyer, so a reply goes straight to them). It keeps no copy of the inquiry; the only file it writes is an hourly rate-limit counter keyed by a one-way hash of the visitor's IP, in `~/.nusaoceanic-forms/` outside `public_html`.
+The form posts to `public/inquiry.php`, which runs on the cPanel hosting and emails each inquiry to both partners, `ardho@nusaoceanic.com` and `amries@nusaoceanic.com` (Reply-To is the buyer, so a reply goes straight to them). The address shown on the site is `ardho@nusaoceanic.com` (`email` in `src/data/site.ts`); mail sent to it directly reaches Ardho only. It keeps no copy of the inquiry; the only file it writes is an hourly rate-limit counter keyed by a one-way hash of the visitor's IP, in `~/.nusaoceanic-forms/` outside `public_html`.
 
 Spam checks: same-site origin, a hidden honeypot field, time on page (under 3 s is treated as a bot), and at most 5 inquiries per hour per connection. Bots get a normal "sent" answer, and nothing is emailed. Without JavaScript the form still works and lands on `/inquiry-sent` or `/inquiry-failed`.
 
-**The mailbox `sales@nusaoceanic.com` must exist** (cPanel > Email Accounts), or inquiries are not delivered. After creating it, send one test inquiry from the live site and check it arrives and is not in spam.
+**Both mailboxes, `ardho@` and `amries@`, must exist** (cPanel > Email Accounts), or inquiries are not delivered to that partner. After creating it, send one test inquiry from the live site and check it arrives and is not in spam.
 
 Cloudflare Turnstile remains optional (`turnstileSiteKey`); it would need its secret checked in `inquiry.php`.
 
@@ -92,7 +92,7 @@ Cloudflare Pages also works: build command `npm run build`, output `dist`, `NODE
 
 Still checked by hand:
 
-- [ ] Send a real inquiry; it arrives at sales@nusaoceanic.com and is not in spam
+- [ ] Send a real inquiry; it arrives at both ardho@ and amries@nusaoceanic.com and is not in spam
 - [ ] Email DNS records still intact after connecting hosting
 - [ ] HTTPS works; `www` and apex resolve to one canonical URL
 - [ ] Lighthouse mobile: performance, accessibility and SEO 90+
