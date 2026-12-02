@@ -1,7 +1,7 @@
 <?php
 // Nusa Oceanic inquiry handler (runs on the cPanel hosting).
 //
-// Emails each inquiry to sales@nusaoceanic.com and stores nothing else
+// Emails each inquiry to both partners (Ardho and Amries) and stores nothing else
 // (brief: no submissions kept beyond the email). The only file it writes is a
 // short-lived rate-limit counter keyed by a one-way hash of the visitor's IP
 // and the current hour, outside public_html.
@@ -14,7 +14,9 @@
 
 declare(strict_types=1);
 
-const TO = 'sales@nusaoceanic.com';
+// Every inquiry goes to both partners; buyers see only CONTACT in messages.
+const TO = 'ardho@nusaoceanic.com, amries@nusaoceanic.com';
+const CONTACT = 'ardho@nusaoceanic.com';
 const FROM = 'no-reply@nusaoceanic.com';
 const SITE = 'nusaoceanic.com';
 const MAX_PER_HOUR = 5;
@@ -116,7 +118,7 @@ if (is_dir($dir) || @mkdir($dir, 0700, true)) {
     $file = $dir . '/' . hash('sha256', $ip . '|' . date('YmdH') . '|' . __FILE__) . '.cnt';
     $count = is_file($file) ? (int) file_get_contents($file) : 0;
     if ($count >= MAX_PER_HOUR) {
-        finish(false, 429, 'Too many inquiries from this connection. Please email ' . TO . '.');
+        finish(false, 429, 'Too many inquiries from this connection. Please email ' . CONTACT . '.');
     }
     @file_put_contents($file, (string) ($count + 1), LOCK_EX);
 }
@@ -138,7 +140,7 @@ $lines = [
     $message !== '' ? $message : '-',
     '',
     '--',
-    'Sent ' . gmdate('Y-m-d H:i') . ' UTC. Reply to this email to answer the buyer directly.',
+    'Sent ' . gmdate('Y-m-d H:i') . ' UTC to Ardho and Amries. Reply to answer the buyer directly; copy your partner so they know it is taken.',
 ];
 $body = str_replace("\n", "\r\n", implode("\n", $lines));
 $subject = 'Website inquiry: ' . $company . ' (' . $country . ')';
@@ -152,6 +154,6 @@ $headers = [
 
 $sent = @mail(TO, '=?UTF-8?B?' . base64_encode($subject) . '?=', $body, implode("\r\n", $headers), '-f' . FROM);
 if (!$sent) {
-    finish(false, 500, 'We could not send your inquiry. Please email ' . TO . '.');
+    finish(false, 500, 'We could not send your inquiry. Please email ' . CONTACT . '.');
 }
 finish(true, 200);
