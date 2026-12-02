@@ -5,8 +5,8 @@
 export const site = {
   name: 'Nusa Oceanic',
   url: 'https://nusaoceanic.com',
-  // Public contact address (owner, 2 Dec 2026: Ardho's mailbox; no sales@)
-  email: 'ardho@nusaoceanic.com',
+  // No email address is shown on the site (owner, 2 Dec 2026): buyers use the
+  // inquiry form, which emails both partners (public/inquiry.php), or WhatsApp.
 
   // Location and contact (owner, spreadsheet of 2 Dec 2026)
   city: 'Surabaya',

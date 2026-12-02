@@ -28,14 +28,10 @@ const founderMailOk = !!site.founderEmail && !site.founderEmail.includes('[');
 
   <div class="wrap grid contact__inner">
     <div class="contact__info">
-      <SectionHead eyebrow="Email, WhatsApp or the inquiry form" title="Contact" id="contact-title" subtitle="Tell us what you are looking for." dark class="contact__shead" />
+      <SectionHead eyebrow="Inquiry form or WhatsApp" title="Contact" id="contact-title" subtitle="Tell us what you are looking for." dark class="contact__shead" />
       <p class="contact__intro"><Fragment set:html={ph(intro)} /></p>
 
       <dl class="details">
-        <div>
-          <dt>Email</dt>
-          <dd><a href={`mailto:${site.email}`}>{site.email}</a></dd>
-        </div>
         {site.founderName && (
         <div>
             <dt><Fragment set:html={ph(`${site.founderName}, Founder`)} /></dt>

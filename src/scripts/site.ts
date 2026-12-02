@@ -1,7 +1,8 @@
 // Small progressive enhancements. The page works without this file:
 // links still scroll, the FAQ still opens, the header is simply solid.
 
-const SALES_EMAIL = 'ardho@nusaoceanic.com';
+// Fallback when the form cannot send: WhatsApp (no email address is shown on the site)
+const FALLBACK = 'message us on WhatsApp (see the details beside this form)';
 
 /* Header: clear at the very top, frosted glass as soon as the page scrolls */
 function initHeader() {
@@ -120,7 +121,7 @@ function initForm() {
     if (String(data.get('_gotcha') ?? '').trim()) return showDone();
 
     if (!endpoint) {
-      setStatus('error', `This form is not connected yet. Please email ${SALES_EMAIL} with your inquiry.`);
+      setStatus('error', `This form is not connected yet. Please ${FALLBACK}.`);
       return;
     }
 
@@ -136,7 +137,7 @@ function initForm() {
       }
       showDone();
     } catch (err) {
-      const msg = err instanceof Error && err.message ? err.message : `We could not send your inquiry. Please try again, or email ${SALES_EMAIL}.`;
+      const msg = err instanceof Error && err.message ? err.message : `We could not send your inquiry. Please try again, or ${FALLBACK}.`;
       setStatus('error', msg);
       submit.disabled = false;
       submit.textContent = 'Send inquiry';

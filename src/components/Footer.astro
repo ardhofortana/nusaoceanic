@@ -23,7 +23,7 @@ const wa = waLink();
         <Fragment set:html={ph(`${site.city}, Indonesia`)} />
       </p>
       <ul role="list" class="footer__contact">
-        <li><a href={`mailto:${site.email}`}>{site.email}</a></li>
+        <li><a href={home ? '#contact' : '/#contact'}>Inquiry form</a></li>
         <li>
           {wa ? (
             <a href={wa}>WhatsApp <Fragment set:html={ph(site.whatsappDisplay)} /></a>
