@@ -109,6 +109,9 @@ a:hover { text-decoration-thickness: 2px; }
 
 .section { padding-block: var(--section-y); }
 .section--sand { background: var(--sand); }
+/* Two white sections in a row share one gap instead of stacking two paddings.
+   A section that ends in a full-width band (.section--ends-band) keeps it. */
+.section:not(.section--sand):not(.section--ends-band) + .section:not(.section--sand) { padding-top: 0; }
 .section--tight-top { padding-top: calc(var(--section-y) * 0.5); }
 
 /* 12-column grid only from 64rem; below it, content stacks in one column */
