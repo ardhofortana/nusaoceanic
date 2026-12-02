@@ -14,9 +14,10 @@
 
 declare(strict_types=1);
 
-// Every inquiry goes to both partners; buyers see only CONTACT in messages.
+// Every inquiry goes to both partners. The site shows no email address, so
+// error messages point buyers to WhatsApp instead.
 const TO = 'ardho@nusaoceanic.com, amries@nusaoceanic.com';
-const CONTACT = 'ardho@nusaoceanic.com';
+const FALLBACK = 'message us on WhatsApp at +62 812 3140 800';
 const FROM = 'no-reply@nusaoceanic.com';
 const SITE = 'nusaoceanic.com';
 const MAX_PER_HOUR = 5;
@@ -118,7 +119,7 @@ if (is_dir($dir) || @mkdir($dir, 0700, true)) {
     $file = $dir . '/' . hash('sha256', $ip . '|' . date('YmdH') . '|' . __FILE__) . '.cnt';
     $count = is_file($file) ? (int) file_get_contents($file) : 0;
     if ($count >= MAX_PER_HOUR) {
-        finish(false, 429, 'Too many inquiries from this connection. Please email ' . CONTACT . '.');
+        finish(false, 429, 'Too many inquiries from this connection. Please try again later, or ' . FALLBACK . '.');
     }
     @file_put_contents($file, (string) ($count + 1), LOCK_EX);
 }
@@ -154,6 +155,6 @@ $headers = [
 
 $sent = @mail(TO, '=?UTF-8?B?' . base64_encode($subject) . '?=', $body, implode("\r\n", $headers), '-f' . FROM);
 if (!$sent) {
-    finish(false, 500, 'We could not send your inquiry. Please email ' . CONTACT . '.');
+    finish(false, 500, 'We could not send your inquiry. Please try again, or ' . FALLBACK . '.');
 }
 finish(true, 200);
